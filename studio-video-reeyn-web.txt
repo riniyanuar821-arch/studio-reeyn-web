@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Video Reeyn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#10211c;--bg2:#173029;--card:#1c3a31;--ink:#f3f1ea;--mut:#b5c6bd;--acc:#ff6a4d;--sky:#7cc6e8;--sun:#ffc861;--line:#2d5146}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:8px}h3{font-size:18px}
+a{color:var(--sky)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:#0c1a16ee;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:18px;align-items:center;padding:12px max(5vw,16px);overflow-x:auto}
+nav b{font-family:Sora;font-size:18px;margin-right:auto;white-space:nowrap}
+nav a{color:var(--mut);text-decoration:none;white-space:nowrap;font-weight:500}
+nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center}
+.hero p{color:var(--mut);font-size:17px;max-width:52ch}
+.hero svg{width:100%;height:auto;border-radius:18px;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:12px;border:0;font:600 16px Inter;cursor:pointer;text-decoration:none}
+.btn.p{background:var(--acc);color:#1a0d08}.btn.s{background:var(--card);color:var(--ink)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:24px}
+.stats div{font-size:14px;color:var(--mut)}.stats strong{display:block;font:700 30px Sora;color:var(--ink)}
+.lead{color:var(--mut);max-width:70ch;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.st{background:var(--card);border-radius:16px;overflow:hidden;border:2px solid transparent;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0;display:flex;flex-direction:column}
+.st:hover{border-color:var(--line)}.st[aria-pressed=true]{border-color:var(--acc)}
+.st:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.st svg{width:100%;height:auto;display:block}
+.st div{padding:12px 14px 14px}
+.st p{margin:4px 0 8px;color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:13px;background:var(--bg2);color:var(--mut);padding:2px 8px;border-radius:999px;margin:2px 4px 0 0}
+.k{background:var(--bg2)}
+.kanal{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.kc{background:var(--bg);border-radius:16px;padding:18px}
+.kc .f{color:var(--sun);font-weight:600;font-size:14px;margin:4px 0 10px}
+.kc ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px}
+.brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input,textarea{width:100%;min-height:44px;font:16px Inter;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:120px;resize:vertical}
+pre{background:#0b1713;border:1px solid var(--line);border-radius:14px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,Menlo,monospace;margin:0;min-height:320px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 28px;margin:0;padding:0;list-style:none}
+.rules li{border-top:1px solid var(--line);padding:12px 0}
+.rules b{display:block;color:var(--ink)}.rules span{color:var(--mut);font-size:15px}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+@media(max-width:820px){.hero,.brief{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Studio Video Reeyn</b><a href="#gaya">Gaya</a><a href="#kanal">Kanal</a><a href="#brief">Buat brief</a><a href="#ref">Referensi</a><a href="#ai">Otomasi AI</a><a href="#yt">YouTube</a><a href="#aturan">Aturan</a></div></nav>
+
+<section class="band"><div class="wrap hero">
+ <div>
+  <h1>Setiap bangunan dicari dulu, baru dibangun</h1>
+  <p>Satu studio untuk empat kanal Ryn. Pilih gaya, tulis topik, dan studio menyusun perintah lengkap untuk Claude: riset referensi, contoh 15 detik, lalu zip final yang langsung bisa dirender di Studio Kreator Lab.</p>
+  <div class="row"><a class="btn p" href="#brief">Buat brief video</a><a class="btn s" href="#gaya">Lihat 15 gaya</a></div>
+  <div class="stats"><div><strong>15</strong>gaya visual</div><div><strong>4</strong>kanal YouTube</div><div><strong>1</strong>zip siap Studio</div></div>
+ </div>
+ <svg viewBox="0 0 640 420" role="img" aria-label="Piramid di gurun saat senja dengan garis ukur sudut sisi 51,8 derajat dan foto referensi di sampingnya">
+  <defs>
+   <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4f73"/><stop offset=".55" stop-color="#e98a5a"/><stop offset="1" stop-color="#ffd08a"/></linearGradient>
+   <linearGradient id="sd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7a35f"/><stop offset="1" stop-color="#a8703b"/></linearGradient>
+   <pattern id="bk" width="24" height="12" patternUnits="userSpaceOnUse"><rect width="24" height="12" fill="none"/><path d="M0 12H24M12 0V12" stroke="#00000022" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="640" height="420" fill="url(#sk)"/>
+  <circle cx="470" cy="215" r="40" fill="#fff1c9" opacity=".9"/>
+  <path d="M0 270 Q120 250 240 262 T640 255 V420 H0Z" fill="#c98f55" opacity=".55"/>
+  <polygon points="40,300 130,236 220,300" fill="#b98351" opacity=".7"/>
+  <path d="M0 300 Q180 285 330 298 T640 292 V420 H0Z" fill="url(#sd)"/>
+  <polygon points="230,306 370,118 510,306" fill="#e8b878"/>
+  <polygon points="370,118 510,306 430,318" fill="#a96f3d"/>
+  <polygon points="230,306 370,118 430,318" fill="#e0ad6c"/>
+  <polygon points="230,306 370,118 430,318" fill="url(#bk)"/>
+  <polygon points="370,118 510,306 430,318" fill="url(#bk)"/>
+  <polygon points="430,318 510,306 600,330 470,336" fill="#00000030"/>
+  <line x1="230" y1="306" x2="430" y2="318" stroke="#7a4b22" stroke-width="2"/>
+  <path d="M262 306 A34 34 0 0 0 251 278" fill="none" stroke="#fff" stroke-width="2.5"/>
+  <text x="178" y="292" fill="#fff" font-family="Inter" font-weight="600" font-size="16">51,8°</text>
+  <line x1="370" y1="118" x2="370" y2="300" stroke="#fff" stroke-dasharray="6 6" stroke-width="2"/>
+  <text x="380" y="210" fill="#fff" font-family="Inter" font-weight="600" font-size="15">146 m</text>
+  <g transform="translate(28 34)"><rect width="168" height="120" rx="10" fill="#10211c" opacity=".85"/>
+   <rect x="10" y="10" width="148" height="80" rx="6" fill="#e9a76a"/><polygon points="34,84 84,30 134,84" fill="#c98d55"/><polygon points="84,30 134,84 104,86" fill="#93602f"/>
+   <text x="12" y="109" fill="#f3f1ea" font-family="Inter" font-size="13" font-weight="600">Referensi hasil cari</text></g>
+  <path d="M196 94 C 260 90 300 110 330 150" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 5"/>
+  <g fill="#3a2a1c"><circle cx="560" cy="316" r="5"/><rect x="556" y="321" width="8" height="16" rx="3"/></g>
+ </svg>
+</div></section>
+
+<section class="band k" id="gaya"><div class="wrap">
+ <h2>Lima belas gaya visual</h2>
+ <p class="lead">Ketuk satu gaya untuk memakainya di brief. Nama di kurung adalah gaya Studio Kreator Lab yang dipakai sebagai mesinnya.</p>
+ <div class="grid" id="styles"></div>
+</div></section>
+
+<section class="band" id="kanal"><div class="wrap">
+ <h2>Empat kanal, aturannya masing-masing</h2>
+ <p class="lead">Aturan semua kanal tetap berlaku: cari referensi dulu, detail penuh, cahaya lembut, kamera pelan.</p>
+ <div class="kanal" id="kanals"></div>
+</div></section>
+
+<section class="band k" id="brief"><div class="wrap">
+ <h2>Buat brief video</h2>
+ <p class="lead">Isi tiga hal, salin hasilnya, lalu tempel ke Claude yang punya skill studio-video-reeyn dan Kreator Lab.</p>
+ <div class="brief">
+  <form id="f">
+   <label for="kn">Kanal</label><select id="kn"></select>
+   <label for="gy">Gaya visual</label><select id="gy"></select>
+   <label for="tp">Topik atau judul</label><textarea id="tp" placeholder="Contoh: kenapa piramid Giza tetap berdiri 4.500 tahun">Kenapa piramid Giza tetap berdiri 4.500 tahun</textarea>
+   <label for="wk">Waktu dan suasana</label>
+   <select id="wk"><option>Ikuti cerita</option><option>Pagi cerah</option><option>Siang terik</option><option>Senja hangat</option><option>Redup berkabut senja</option><option>Malam</option></select>
+   <label for="cat">Catatan tambahan (boleh kosong)</label><input id="cat" placeholder="Misalnya: fokus ke batu dalamnya">
+   <p class="note">Topik di atas contoh, ganti dengan milikmu.</p>
+  </form>
+  <div>
+   <div class="bar"><h3>Perintah untuk Claude</h3><button class="btn p" id="cp" type="button">Salin</button></div>
+   <pre id="out"></pre>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="ref"><div class="wrap">
+ <h2>Referensi</h2>
+ <p class="lead">Tambahkan referensi milikmu: video, foto, sound efek, bangunan, tokoh, tempat. Referensi kanal yang dipilih otomatis ikut masuk ke brief dan ke empat AI sebagai patokan. Video yang sudah terunggah ke YouTube lewat halaman ini otomatis tersimpan di sini juga. Semua tersimpan hanya di browser perangkat ini.</p>
+ <div class="brief">
+  <form onsubmit="return false">
+   <label for="rk">Kanal</label><select id="rk"></select>
+   <label for="rj">Jenis</label><select id="rj"><option>Video</option><option>Foto</option><option>Sound efek</option><option>Musik</option><option>Bangunan</option><option>Tokoh</option><option>Tempat</option><option>Benda</option><option>Gaya visual</option><option>Lainnya</option></select>
+   <label for="rn">Nama referensi</label><input id="rn" placeholder="Contoh: Piramid Giza dari udara">
+   <label for="ru">Link (boleh kosong)</label><input id="ru" type="url" inputmode="url" placeholder="https://...">
+   <label for="rf">Atau file dari HP (foto, video, audio)</label><input id="rf" type="file" accept="image/*,video/*,audio/*">
+   <label for="rc">Bagian mana yang harus ditiru</label><input id="rc" placeholder="Contoh: bentuk batu dan cahaya senjanya">
+   <div class="row"><button class="btn p" id="radd" type="button">Simpan referensi</button></div>
+   <p class="note" id="rstat"></p>
+  </form>
+  <div>
+   <div class="bar"><h3>Daftar referensi</h3><select id="rfil" aria-label="Saring kanal"></select></div>
+   <div id="rlist" style="display:grid;gap:12px"></div>
+   <div class="row"><button class="btn s" id="rcopy" type="button">Salin daftar untuk Claude</button><button class="btn s" id="rexp" type="button">Simpan cadangan</button><button class="btn s" id="rimpb" type="button">Pulihkan cadangan</button><input id="rimp" type="file" accept="application/json,.json" hidden></div>
+   <p class="note">Cadangan berisi daftar dan file referensimu. Simpan di HP atau Drive, lalu pulihkan kalau pindah perangkat atau browser dibersihkan.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band k" id="ai"><div class="wrap">
+ <h2>Otomasi: empat AI, kamu tinggal setujui</h2>
+ <p class="lead">Isi brief di atas, lalu tekan Mulai. Tiap langkah dikerjakan AI yang paling cocok, dan langkah berikutnya baru jalan setelah kamu setujui.</p>
+ <div id="aiOff" class="kc" hidden><h3>Di halaman Claude ini AI luar dan YouTube tidak bisa dipanggil</h3><p class="note" style="font-size:15px">Halaman di Claude memblokir sambungan ke situs lain. Pakai file <b>studio-video-reeyn-web.html</b> yang dikirim Claude. Untuk empat AI, file itu cukup dibuka di Chrome. Untuk unggah ke YouTube, file itu harus dipasang dulu di alamat web (gratis lewat GitHub Pages), karena Google tidak mau masuk dari file lokal.</p></div>
+ <div id="aiOn" hidden>
+  <details class="kc" id="kunci"><summary style="cursor:pointer;font-weight:600">Kunci API dan model (tersimpan hanya di perangkat ini)</summary><div id="keys"></div><p class="note">Kunci dikirim langsung dari perangkatmu ke situs AI-nya, tidak lewat Claude. Pemakaian dihitung di akun AI kamu.</p></details>
+  <div class="row"><button class="btn p" id="mulai" type="button">Mulai dari langkah 1</button></div>
+  <div id="steps" style="display:grid;gap:16px;margin-top:18px"></div>
+ </div>
+</div></section>
+
+<section class="band" id="yt"><div class="wrap">
+ <h2>Unggah ke YouTube</h2>
+ <p class="lead">Setelah video dirender di Studio Kreator Lab, pilih file MP4-nya di sini. Judul, deskripsi, hashtag dan tag terisi dari langkah 4. Keempat kanal memakai akun Google yang berbeda, jadi masuk dengan akun kanal yang sesuai brief; halaman ini menolak unggah kalau kanalnya tidak cocok. Sampul sudah menyatu di frame pembuka video, jadi tidak perlu unggah gambar sampul terpisah. Tidak ada yang terunggah sebelum kamu menekan tombol setuju.</p>
+ <div id="ytOff" class="kc" hidden><p class="note" style="font-size:15px">Bagian ini aktif di file web yang sudah dipasang di alamat https (misalnya GitHub Pages).</p></div>
+ <div id="ytOn" class="brief" hidden>
+  <form onsubmit="return false">
+   <label for="cid">Client ID Google (dari Google Cloud, sekali saja)</label><input id="cid" autocomplete="off" placeholder="xxxx.apps.googleusercontent.com">
+   <div class="row"><button class="btn s" id="masuk" type="button">Masuk ke YouTube</button></div>
+   <p class="note" id="ytStat">Belum masuk.</p>
+   <label for="vf">File video (MP4)</label><input id="vf" type="file" accept="video/mp4,video/*">
+   <label for="yj">Judul</label><select id="yjPick"></select><input id="yj" maxlength="100">
+   <label for="yd">Deskripsi</label><textarea id="yd"></textarea>
+   <label for="yt2">Tag (pisahkan koma). Hashtag sudah ada di akhir deskripsi.</label><input id="yt2">
+   <label for="yp">Siapa yang bisa nonton</label><select id="yp"><option value="private">Privat (aman, cek dulu)</option><option value="unlisted">Tidak publik</option><option value="public">Publik</option><option value="jadwal">Terjadwal</option></select>
+   <div id="jw" hidden><label for="yw">Tayang pada</label><input id="yw" type="datetime-local"></div>
+   <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="ai_disc" checked disabled style="width:auto;min-height:0"> Konten buatan AI selalu ditandai (wajib, aturan Ryn)</label>
+  </form>
+  <div>
+   <div class="kc" id="cek" hidden></div>
+   <div class="row"><button class="btn p" id="siap" type="button">Periksa sebelum unggah</button></div>
+   <pre id="yo" style="min-height:120px">Belum ada unggahan.</pre>
+  </div>
+ </div>
+</div></section>
+
+<section class="band k" id="aturan"><div class="wrap">
+ <h2>Aturan yang wajib</h2>
+ <p class="lead">Dari jawaban Ryn tanggal 16 Desember 2026. Ikut terbawa di setiap brief.</p>
+ <ul class="rules" id="rules"></ul>
+</div></section>
+
+<footer class="band"><div class="wrap">Halaman ini milik Ryn untuk skill studio-video-reeyn. Gaya meniru ciri visual, tanpa logo, nama, atau aset kanal maupun produk lain. Studio Kreator Lab adalah produk terpisah yang dipasang sendiri.</div></footer>
+
+<script>
+{
+const K={
+ bedah:{t:'jelas dan yakin',m:'ringan dan bersemangat',n:'engginer-itu reeyn',f:'Shorts 9:16 · ±2 menit · 1 per hari',v:'Orus',g:'bedah',d:'9:16, maksimal 2 menit',r:['Mirip 100% dengan gaya Cerita Teknik di atas dasar BEDAH','Judul di setiap shot, banyak label, angka bersumber','Potongan tanah sampai pondasi terlihat jelas']},
+ misteri:{t:'pelan, berat, berbisik di bagian seram, berbahasa Inggris',m:'gelap dan menegangkan',n:'Mister stickman',f:'Video panjang 16:9 · 13-14 menit · 2 per minggu',v:'Charon',g:'lidi-gepeng',d:'16:9, 13-14 menit',r:['Semua bahasa Inggris: judul, deskripsi, tag, narasi dan teks layar','Suasana redup, berkabut, senja, seram','Bentuk tokoh lidi dipilih yang paling bagus','Ide harus benar-benar misterius']},
+ fakta:{t:'cepat dan antusias',m:'ceria penuh kejutan',n:'Fakta unik (berpetualang mencari fakta fakta unik)',f:'Shorts 9:16 · ±2 menit · 1 per hari',v:'Puck',g:'karakter',d:'9:16, maksimal 2 menit',r:['Semirip mungkin dengan @ricksclips3000','Tokoh, tempat, benda, bangunan dari referensi nyata','Judul berbeda tiap hari, penuh plot twist']},
+ sejarah:{t:'tenang berwibawa',m:'megah dan hangat',n:'REEIN-SI-SEJARAWAN',f:'Video panjang 16:9 · 13-14 menit · 2 per minggu',v:'Iapetus',g:'babad',d:'16:9, 13-14 menit',r:['Semirip mungkin dengan @ricksclips3000','Pakaian dan bangunan sesuai zamannya','Bangunan kuno detail sampai batunya']}
+};
+const S=[
+ ['bedah','Bedah','BEDAH','Tanah dibelah, pondasi dan lapisan kelihatan, tukang bekerja.',['bedah'],
+  '<rect width="160" height="100" fill="#f4b878"/><rect y="0" width="160" height="40" fill="#8fc6e6"/><rect y="40" width="160" height="60" fill="#8a5a33"/><rect y="62" width="160" height="38" fill="#6b4325"/><rect y="82" width="160" height="18" fill="#4d2f1a"/><rect x="58" y="18" width="44" height="22" fill="#e9e2d4"/><polygon points="54,18 80,4 106,18" fill="#b5462e"/><rect x="62" y="40" width="8" height="40" fill="#bfb7a8"/><rect x="90" y="40" width="8" height="40" fill="#bfb7a8"/><rect x="56" y="80" width="20" height="6" fill="#d8d0c0"/><rect x="84" y="80" width="20" height="6" fill="#d8d0c0"/><rect x="112" y="50" width="34" height="12" rx="3" fill="#ff6a4d"/>'],
+ ['konstruksi','Konstruksi','BUILDFORGE · INFRASTRUKTUR','Bangunan disusun tahap demi tahap dari pondasi sampai atap.',['bedah'],
+  '<rect width="160" height="100" fill="#9fd0ea"/><rect y="78" width="160" height="22" fill="#c69a6a"/><rect x="30" y="10" width="5" height="68" fill="#f2b632"/><rect x="30" y="10" width="90" height="5" fill="#f2b632"/><line x1="100" y1="15" x2="100" y2="40" stroke="#333"/><rect x="92" y="40" width="16" height="6" fill="#7c8a96"/><rect x="60" y="50" width="60" height="28" fill="none" stroke="#6b7a86" stroke-width="3"/><line x1="60" y1="64" x2="120" y2="64" stroke="#6b7a86" stroke-width="3"/><line x1="90" y1="50" x2="90" y2="78" stroke="#6b7a86" stroke-width="3"/>'],
+ ['voxelverse','Voxelverse','VOXELVERSE','Dunia miniatur dari kubus-kubus kecil.',['fakta'],
+  '<rect width="160" height="100" fill="#b9e3f2"/><g><rect x="20" y="60" width="120" height="30" fill="#6dbb5a"/><rect x="20" y="80" width="120" height="10" fill="#8a5a33"/><rect x="40" y="44" width="16" height="16" fill="#3f8f3a"/><rect x="44" y="60" width="8" height="0"/><rect x="70" y="36" width="24" height="24" fill="#d9d1c0"/><rect x="70" y="30" width="24" height="8" fill="#c0442f"/><rect x="104" y="48" width="12" height="12" fill="#3f8f3a"/><rect x="104" y="40" width="12" height="8" fill="#5bb04f"/></g><path d="M20 70H140M20 80H140M40 60V90M60 60V90M80 60V90M100 60V90M120 60V90" stroke="#00000022"/>'],
+ ['babad','Babad','CHRONICLE · PUSAKA','Kisah sejarah Nusantara: tokoh berpakaian zamannya, candi, kerajaan.',['sejarah'],
+  '<rect width="160" height="100" fill="#f0a35e"/><circle cx="120" cy="36" r="16" fill="#ffe3a6"/><polygon points="40,78 80,22 120,78" fill="#5b3a26"/><rect x="50" y="62" width="60" height="16" fill="#4a2e1e"/><rect x="62" y="46" width="36" height="16" fill="#4a2e1e"/><rect x="72" y="32" width="16" height="14" fill="#4a2e1e"/><rect y="78" width="160" height="22" fill="#3d2a1c"/><circle cx="28" cy="70" r="4" fill="#1a1410"/><rect x="25" y="74" width="6" height="10" fill="#1a1410"/>'],
+ ['semesta','Semesta','WORLDFORGE · core','Luar angkasa, planet, bintang, dan ukuran alam semesta.',['fakta','sejarah'],
+  '<rect width="160" height="100" fill="#0d1430"/><g fill="#fff"><circle cx="14" cy="14" r="1"/><circle cx="40" cy="30" r="1.2"/><circle cx="140" cy="12" r="1"/><circle cx="120" cy="80" r="1"/><circle cx="30" cy="84" r="1.3"/><circle cx="96" cy="20" r="1"/></g><circle cx="72" cy="56" r="26" fill="#e7a35a"/><path d="M50 50 Q72 44 94 52" stroke="#c47e3c" stroke-width="4" fill="none"/><ellipse cx="72" cy="58" rx="44" ry="8" fill="none" stroke="#f3d9a6" stroke-width="3"/><circle cx="130" cy="40" r="7" fill="#9ab7d8"/>'],
+ ['cinestory','CinéStory 3D','CINÉSTORY 3D','Film pendek sinematik: tokoh beraksi di tempat yang dibangun untuk ceritanya.',['misteri'],
+  '<rect width="160" height="100" fill="#1d2a45"/><rect x="10" y="30" width="30" height="70" fill="#2c3b5e"/><rect x="46" y="18" width="34" height="82" fill="#25344f"/><rect x="88" y="40" width="28" height="60" fill="#2c3b5e"/><rect x="122" y="26" width="30" height="74" fill="#25344f"/><g fill="#ffd37a"><rect x="16" y="40" width="6" height="6"/><rect x="54" y="30" width="6" height="6"/><rect x="66" y="52" width="6" height="6"/><rect x="94" y="50" width="6" height="6"/><rect x="130" y="36" width="6" height="6"/></g><rect y="0" width="160" height="10" fill="#000"/><rect y="90" width="160" height="10" fill="#000"/>'],
+ ['chronicle','Chronicle','CHRONICLE','Dokumenter siluet dengan peta relief, tanggal besar, dan sumber.',['sejarah','misteri'],
+  '<rect width="160" height="100" fill="#e58a4e"/><rect y="64" width="160" height="36" fill="#2a1a12"/><g fill="#140c08"><circle cx="40" cy="52" r="5"/><rect x="36" y="57" width="8" height="18"/><circle cx="62" cy="54" r="5"/><rect x="58" y="59" width="8" height="16"/></g><path d="M58 52 l-4 -14" stroke="#140c08" stroke-width="3"/><text x="96" y="40" fill="#fff4dc" font-family="Sora" font-size="20" font-weight="700">1883</text>'],
+ ['ulik','Ulik','ULIK','Benda sehari-hari dibelah di tempat aslinya, lapisan diberi label.',['bedah','fakta'],
+  '<rect width="160" height="100" fill="#efe4d2"/><rect x="0" y="74" width="160" height="26" fill="#a77b52"/><rect x="56" y="20" width="48" height="56" rx="8" fill="#5a8fb0"/><polygon points="80,20 104,20 104,76 80,76" fill="#d9e4ea"/><rect x="84" y="26" width="16" height="44" fill="#f2c94c"/><rect x="108" y="30" width="40" height="12" rx="6" fill="#ffd400"/><line x1="100" y1="36" x2="108" y2="36" stroke="#222"/>'],
+ ['rancang','Rancang','RANCANG','Masalah, kenapa, solusi: bangunan dibuka seperti rumah boneka.',['bedah'],
+  '<rect width="160" height="100" fill="#cfe9f5"/><rect y="84" width="160" height="16" fill="#8bc06a"/><rect x="40" y="30" width="80" height="54" fill="#f4efe6"/><line x1="40" y1="57" x2="120" y2="57" stroke="#9aa3ab" stroke-width="3"/><line x1="80" y1="30" x2="80" y2="84" stroke="#9aa3ab" stroke-width="3"/><polygon points="34,30 80,8 126,30" fill="#d8573e"/><rect x="96" y="12" width="18" height="14" fill="#7fb7d6"/><rect x="10" y="6" width="44" height="12" fill="#d84b3a"/><text x="14" y="15" fill="#fff" font-family="Inter" font-size="8" font-weight="700">MASALAH</text>'],
+ ['pusaka','Pusaka','PUSAKA','Tempat bersejarah yang masih berdiri, dibaca seperti gambar kerja.',['sejarah'],
+  '<rect width="160" height="100" fill="#dfe8ee"/><g stroke="#b8c7d2" stroke-width=".6"><path d="M0 20H160M0 40H160M0 60H160M0 80H160M20 0V100M60 0V100M100 0V100M140 0V100"/></g><polygon points="30,84 130,84 118,70 42,70" fill="#8d7a63"/><polygon points="44,70 116,70 106,56 54,56" fill="#9c8870"/><polygon points="56,56 104,56 96,42 64,42" fill="#ab977d"/><polygon points="66,42 94,42 80,20" fill="#b9a68b"/><line x1="24" y1="92" x2="136" y2="92" stroke="#c9a227" stroke-width="2"/>'],
+ ['worldforge','Worldforge','WORLDFORGE','Satu dunia 3D utuh yang dijelajahi kamera.',['fakta','sejarah'],
+  '<rect width="160" height="100" fill="#7dc4e8"/><ellipse cx="80" cy="76" rx="70" ry="18" fill="#3c8fc2"/><ellipse cx="80" cy="66" rx="48" ry="16" fill="#6fae4e"/><polygon points="66,62 80,30 94,62" fill="#7d8a8f"/><polygon points="80,30 88,48 72,48" fill="#fff"/><circle cx="110" cy="58" r="7" fill="#2f7a3a"/><circle cx="54" cy="60" r="6" fill="#2f7a3a"/>'],
+ ['innerworks','Innerworks','INNERWORKS','Mesin dibuka, isinya bergerak dan kelihatan cara kerjanya.',['bedah'],
+  '<rect width="160" height="100" fill="#1f2b33"/><circle cx="62" cy="52" r="24" fill="#9aa7b0"/><circle cx="62" cy="52" r="8" fill="#1f2b33"/><g fill="#9aa7b0"><rect x="58" y="22" width="8" height="10"/><rect x="58" y="72" width="8" height="10"/><rect x="32" y="48" width="10" height="8"/><rect x="82" y="48" width="10" height="8"/></g><circle cx="108" cy="40" r="15" fill="#d6a33c"/><circle cx="108" cy="40" r="5" fill="#1f2b33"/><rect x="96" y="70" width="44" height="8" rx="4" fill="#5e6d77"/>'],
+ ['lidi-gepeng','Lidi gepeng','LIDI','Tokoh lidi datar bergaris tinta di dalam dunia 3D berwarna.',['misteri'],
+  '<rect width="160" height="100" fill="#5b6f86"/><rect y="70" width="160" height="30" fill="#3c4a5a"/><rect x="104" y="24" width="40" height="46" fill="#46566a"/><rect x="114" y="34" width="8" height="10" fill="#ffd37a"/><g stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"><circle cx="58" cy="34" r="9" fill="#fff"/><path d="M58 43V62M58 50L46 56M58 50L70 44M58 62L50 76M58 62L66 76"/></g><rect y="0" width="160" height="100" fill="#cfd8e3" opacity=".15"/>'],
+ ['lidi-gendut','Lidi gendut','LIDI · lidi-gendut-kocak','Tokoh lidi berbadan bulat, ekspresi lebar, gerakan kocak.',['misteri','fakta'],
+  '<rect width="160" height="100" fill="#f3d8a8"/><rect y="74" width="160" height="26" fill="#b98a5a"/><g stroke="#111" stroke-width="3" stroke-linecap="round"><circle cx="80" cy="28" r="11" fill="#fff"/><ellipse cx="80" cy="56" rx="17" ry="16" fill="#fff"/><path d="M64 52L50 44M96 52L110 42M72 71L66 84M88 71L94 84" fill="none"/></g><path d="M74 30 Q80 36 86 30" stroke="#111" stroke-width="2" fill="none"/>'],
+ ['karakter','Karakter biasa','CERDIK','Tokoh kartun kepala bulat di dunia 3D detail, mirip ciri @ricksclips3000.',['fakta','sejarah'],
+  '<rect width="160" height="100" fill="#f6c27a"/><rect y="66" width="160" height="34" fill="#6f9e4f"/><rect x="104" y="30" width="44" height="36" fill="#c9b08a"/><polygon points="100,30 126,14 152,30" fill="#8a4b2c"/><g stroke="#111" stroke-width="2.5"><ellipse cx="62" cy="34" rx="15" ry="17" fill="#fff"/><rect x="52" y="50" width="20" height="18" rx="9" fill="#e05a3a"/><path d="M57 68V82M67 68V82M52 56L42 62M72 56L82 50" fill="none" stroke-linecap="round"/></g><circle cx="57" cy="36" r="2" fill="#111"/><circle cx="67" cy="36" r="2" fill="#111"/><rect x="46" y="16" width="32" height="6" rx="3" fill="#2f4d7a"/>']
+];
+const R=[
+ ['Cari referensi dulu','Bangunan, hewan, benda, tempat dan karakter dicari fotonya dulu, lalu dibuat mirip. Piramid harus berbentuk piramid.'],
+ ['Mirip 100%','Siluet, proporsi, sudut dan jumlah bagian sama dengan referensi.'],
+ ['Detail penuh','Benda yang belum ada di stok tetap dibuat detail, tidak boleh kotak polos.'],
+ ['Cahaya lembut','Mengikuti tema dan waktu cerita, gradasi selembut mungkin.'],
+ ['Kamera pelan','Gerak tenang dan halus, tanpa sentakan.'],
+ ['Teks tetap','Ukuran, warna dan posisi teks yang sekarang sudah disetujui.'],
+ ['Contoh 15 detik MP4','Bagian paling rumit dikirim dulu sebagai MP4 yang tinggal diputar di HP, sebelum file final.'],
+ ['Musik dan SFX wajib','Musik latar mengikuti suasana video, SFX di setiap aksi penting, musik turun saat narasi.'],
+ ['Suara ikut suasana','Nada, tempo dan emosi narasi mengikuti kanal dan adegan.'],
+ ['Zip siap Studio','Langsung bisa dirender di Studio Kreator Lab: suara menyatu, metadata di dalamnya, tanpa MP4 terpisah.'],
+ ['Sampul menyatu','Sampul bukan gambar terpisah: frame pembuka 0,5 sampai 1 detik dibuat jadi sampul dengan judul besar, lalu langsung masuk hook.'],
+ ['Hook wajib','3 detik pertama setelah sampul harus langsung bikin penasaran, tanpa basa-basi.'],
+ ['Plot twist fakta unik','Setiap video fakta unik punya plot twist yang membalik dugaan, disiapkan dari awal dan dibuka menjelang akhir.'],
+ ['Visual prioritas utama','Detail, cahaya, tekstur, karakter, latar, gerak dan efek wajib terus naik. Setiap contoh dicek dulu dengan daftar mutu visual sebelum dikirim.'],
+ ['Konten buatan AI selalu ditandai','Setiap unggahan menyalakan tanda konten buatan AI di YouTube.'],
+ ['Jadwal','Teknik dan fakta unik 1 video per hari. Misteri dan sejarah 2 video per minggu.'],
+ ['Referensi Ryn jadi patokan','Referensi yang Ryn simpan (video, foto, sound efek, bangunan) dan video yang sudah terunggah ikut masuk ke setiap brief dan wajib jadi patokan.'],
+ ['Bilang kalau ada yang kurang','Kalau ada yang lemah di konten, kanal, skill atau web, Claude wajib bilang dan mengusulkan perbaikannya.']
+];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let pick='bedah';
+function drawStyles(){
+ $('styles').innerHTML=S.map(s=>`<button type="button" class="st" data-id="${s[0]}" aria-pressed="${s[0]===pick}"><svg viewBox="0 0 160 100" aria-hidden="true">${s[5]}</svg><div><h3>${s[1]}</h3><p>${s[3]}</p><span class="tag">${s[2]}</span>${s[4].map(k=>`<span class="tag">${K[k].n}</span>`).join('')}</div></button>`).join('');
+}
+$('kanals').innerHTML=Object.entries(K).map(([id,k])=>`<div class="kc"><h3>${k.n}</h3><div class="f">${k.f}</div><ul>${k.r.map(x=>`<li>${x}</li>`).join('')}<li>Suara: Gemini ${k.v}, nada ${k.t}</li><li>Musik: ${k.m}</li></ul></div>`).join('');
+$('rules').innerHTML=R.map(r=>`<li><b>${r[0]}</b><span>${r[1]}</span></li>`).join('');
+$('kn').innerHTML=Object.entries(K).map(([id,k])=>`<option value="${id}">${k.n}</option>`).join('');
+$('gy').innerHTML=S.map(s=>`<option value="${s[0]}">${s[1]} (${s[2]})</option>`).join('');
+// Referensi milik Ryn: tersimpan di IndexedDB browser ini saja.
+let REFS=[],DB=null,urls=[];
+const JENIS_JADI='Video jadi';
+function refTxt(kn){
+ const mine=REFS.filter(r=>r.kanal===kn||r.kanal==='semua');if(!mine.length)return '';
+ const fix=mine.filter(r=>r.jenis!==JENIS_JADI),jadi=mine.filter(r=>r.jenis===JENIS_JADI).slice(-10);
+ const ln=r=>`- [${r.jenis}] ${r.nama}${r.catatan?': '+r.catatan:''}${r.url?' ('+r.url+')':''}${r.fname?' (file "'+r.fname+'" ada di web Ryn, minta dikirim ke chat kalau perlu dilihat)':''}`;
+ let t='';
+ if(fix.length)t+=`\nReferensi dari Ryn (wajib jadi patokan, harus mirip):\n${fix.map(ln).join('\n')}\n`;
+ if(jadi.length)t+=`\nVideo kanal ini yang sudah terunggah (jaga gaya tetap konsisten dan naik kualitasnya, jangan ulang topik yang sama):\n${jadi.map(ln).join('\n')}\n`;
+ return t;
+}
+function idb(){return new Promise((ok,no)=>{try{const q=indexedDB.open('svr-referensi',1);q.onupgradeneeded=()=>q.result.createObjectStore('ref',{keyPath:'id',autoIncrement:true});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}catch(e){no(e)}})}
+function tx(mode,f){return new Promise((ok,no)=>{const t=DB.transaction('ref',mode),st=t.objectStore('ref');const r=f(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)})}
+async function loadRefs(){if(!DB)return;REFS=(await tx('readonly',st=>st.getAll()))||[];drawRefs();out()}
+async function addRef(r){if(!DB)throw new Error('penyimpanan tidak tersedia');r.tgl=new Date().toISOString();await tx('readwrite',st=>st.add(r));await loadRefs()}
+function drawRefs(){
+ urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
+ const f=$('rfil').value||'semua-tampil',list=REFS.filter(r=>f==='semua-tampil'||r.kanal===f).slice().reverse();
+ $('rlist').innerHTML=list.length?list.map(r=>{let pv='';if(r.file){const u=URL.createObjectURL(r.file);urls.push(u);pv=/^image/.test(r.ftype)?`<img src="${u}" alt="" style="max-width:100%;border-radius:10px">`:/^video/.test(r.ftype)?`<video src="${u}" controls preload="metadata" style="max-width:100%;border-radius:10px"></video>`:/^audio/.test(r.ftype)?`<audio src="${u}" controls style="width:100%"></audio>`:''}
+  return `<div class="kc"><div class="bar" style="margin:0"><b>${esc(r.nama)}</b><span class="tag">${esc(r.jenis)}</span></div><p class="note">${esc(r.kanal==='semua'?'Semua kanal':(K[r.kanal]?.n||r.kanal))} · ${esc((r.tgl||'').slice(0,10))}${r.catatan?' · '+esc(r.catatan):''}</p>${r.url?`<p class="note" style="word-break:break-all">${esc(r.url)}</p>`:''}${pv}<div class="row"><button class="btn s" type="button" data-del="${r.id}">Hapus</button></div></div>`}).join(''):'<p class="note">Belum ada referensi.</p>';
+}
+async function initRefs(){
+ const opts=Object.entries(K).map(([id,k])=>`<option value="${id}">${k.n}</option>`).join('');
+ $('rk').innerHTML=opts+'<option value="semua">Semua kanal</option>';$('rfil').innerHTML='<option value="semua-tampil">Tampilkan semua</option>'+opts+'<option value="semua">Untuk semua kanal</option>';
+ $('rk').value=$('kn').value;
+ try{DB=await idb();await loadRefs()}catch(e){DB=null;$('rstat').textContent='Browser ini tidak mengizinkan penyimpanan referensi di halaman ini. Pakai file web studio-video-reeyn-web.html.';drawRefs()}
+ $('rfil').addEventListener('change',drawRefs);
+ $('radd').addEventListener('click',async()=>{
+  const nama=$('rn').value.trim(),url=$('ru').value.trim(),file=$('rf').files[0];
+  if(!nama){$('rstat').textContent='Isi nama referensinya dulu.';return}
+  if(!url&&!file){$('rstat').textContent='Isi link atau pilih file.';return}
+  if(url&&!/^https?:\/\//i.test(url)){$('rstat').textContent='Link harus diawali https://';return}
+  const r={kanal:$('rk').value,jenis:$('rj').value,nama,url,catatan:$('rc').value.trim()};
+  if(file){r.file=file;r.fname=file.name;r.ftype=file.type}
+  try{await addRef(r);$('rn').value='';$('ru').value='';$('rc').value='';$('rf').value='';$('rstat').textContent='Tersimpan. Sudah ikut masuk ke brief kanal itu.'}catch(e){$('rstat').textContent='Gagal menyimpan: '+e.message}
+ });
+ $('rlist').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;
+  if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Yakin hapus?';return}
+  await tx('readwrite',st=>st.delete(Number(b.dataset.del)));await loadRefs()});
+ $('rcopy').addEventListener('click',async()=>{const t=Object.keys(K).concat('semua').map(k=>{const x=refTxt(k);return x?`## ${k==='semua'?'Semua kanal':K[k].n}${x}`:''}).filter(Boolean).join('\n')||'Belum ada referensi.';try{await navigator.clipboard.writeText(t);$('rstat').textContent='Daftar tersalin, tempel di chat Claude.'}catch(e){$('rstat').textContent='Tidak bisa menyalin otomatis.'}});
+ if(MODE!=='file'){$('rexp').hidden=true;$('rimpb').hidden=true}
+ $('rexp').addEventListener('click',async()=>{
+  const all=await Promise.all(REFS.map(async r=>{const o={...r};delete o.file;if(r.file)o.data=await new Promise(ok=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.readAsDataURL(r.file)});return o}));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({versi:1,referensi:all})],{type:'application/json'}));a.download='referensi-reeyn-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();$('rstat').textContent='Cadangan diunduh.'});
+ $('rimpb').addEventListener('click',()=>$('rimp').click());
+ $('rimp').addEventListener('change',async()=>{const f=$('rimp').files[0];if(!f||!DB)return;
+  try{const j=JSON.parse(await f.text());let n=0;for(const o of (j.referensi||[])){const r={kanal:String(o.kanal||'semua'),jenis:String(o.jenis||'Lainnya'),nama:String(o.nama||'Tanpa nama'),url:/^https?:\/\//i.test(o.url||'')?String(o.url):'',catatan:String(o.catatan||''),auto:!!o.auto};
+   if(typeof o.data==='string'&&/^data:(image|video|audio)\//.test(o.data)){r.file=await (await fetch(o.data)).blob();r.fname=String(o.fname||'file');r.ftype=r.file.type}
+   r.tgl=String(o.tgl||new Date().toISOString());await tx('readwrite',st=>st.add(r));n++}
+   await loadRefs();$('rstat').textContent=n+' referensi dipulihkan.'}catch(e){$('rstat').textContent='File cadangan tidak bisa dibaca.'}$('rimp').value=''});
+}
+function out(){
+ const k=K[$('kn').value],s=S.find(x=>x[0]===$('gy').value),t=$('tp').value.trim()||'(tulis topik)',c=$('cat').value.trim();
+ pick=s[0];drawStyles();
+ $('out').textContent=
+`Pakai skill studio-video-reeyn dan Kreatorlab Motion 3D.
+
+Kanal: ${k.n} (${k.d})
+Gaya visual: ${s[1]}, mesin Kreator Lab ${s[2]}
+Topik: ${t}
+Waktu dan suasana: ${$('wk').value}
+Suara VO: Gemini ${k.v}, nada ${k.t} (cadangan: bank-suara-reeyn)
+Musik latar: ${k.m}, ditambah SFX di setiap aksi penting
+${c?'Catatan: '+c+'\n':''}${refTxt($('kn').value)}
+Wajib:
+${[
+ 'Sebelum membuat bangunan, hewan, benda, tempat atau karakter, cari referensi nyatanya dulu dan buat semirip mungkin (bentuk, proporsi, bahan, pakaian zaman).',
+ 'Detail penuh di latar dan objek utama, termasuk benda yang belum ada di stok.',
+ 'Visual prioritas utama: tingkatkan semua aspek (detail, cahaya dan bayangan lembut, tekstur PBR, karakter, latar berlapis, gerak halus, efek) dan cek setiap still kunci dengan references/mutu-visual.md sebelum dikirim.',
+ 'Cahaya sesuai tema dan waktu, gradasi selembut mungkin. Kamera pelan dan tenang.',
+ 'Teks layar pakai gaya yang sekarang.',
+ ...k.r.map(x=>x+'.'),
+ 'Sampul menyatu di video: frame pembuka 0,5 sampai 1 detik dibuat sebagai sampul (visual paling menarik dan judul besar yang terbaca di HP), tanpa file sampul terpisah.',
+ 'Hook wajib: 3 detik pertama setelah frame sampul langsung bikin penasaran, tanpa pembukaan basa-basi.',
+ ...($('kn').value==='fakta'?['Plot twist wajib: fakta yang membalik dugaan penonton, disiapkan dari awal dan dibuka menjelang akhir.']:[]),
+ 'Kirim dulu contoh 15 detik bagian paling rumit sebagai MP4 siap putar di HP (H.264, AAC, faststart), sudah dengan VO, musik dan SFX.',
+ 'Kalau tidak ada revisi, buat zip final yang langsung bisa dirender di Studio Kreator Lab: kreatorlab-film.json di akar, suara sudah menyatu, frame sampul di awal video dan metadata YouTube di dalamnya, tanpa MP4 terpisah. Tampilkan juga judul, deskripsi dan tag di chat.',
+ 'Kalau kamu melihat ada yang kurang dari konten, kanal, skill atau web ini, bilang dan usulkan perbaikannya.'
+].map((x,i)=>(i+1)+'. '+x).join('\n')}`;
+}
+$('styles').addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;$('gy').value=b.dataset.id;out();$('brief').scrollIntoView({behavior:'smooth'})});
+$('kn').addEventListener('change',()=>{$('gy').value=K[$('kn').value].g;if($('rk'))$('rk').value=$('kn').value;out()});
+['gy','tp','wk','cat'].forEach(i=>$(i).addEventListener('input',out));
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('cp').textContent='Tersalin'}catch(e){$('cp').textContent='Pilih teksnya lalu salin'}setTimeout(()=>$('cp').textContent='Salin',2000)});
+$('gy').value=K[$('kn').value].g;
+out();
+initRefs();
+// Penyedia AI (otak). Tambah AI baru cukup dengan menambah satu baris di daftar ini, pola sama dengan yang ada.
+const AI=[
+ {id:'chatgpt',n:'ChatGPT (OpenAI)',m:'gpt-4o-mini',call:(k,m,p)=>chat('https://api.openai.com/v1/chat/completions',k,m,p)},
+ {id:'claude',n:'Claude (Anthropic)',m:'claude-opus-5-5',call:(k,m,p)=>fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':k,'anthropic-version':'2026-10-21','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:m,max_tokens:16000,messages:[{role:'user',content:p}]})}).then(r=>r.json()).then(j=>{if(j.type==='error'||j.error)throw new Error(j.error?.message||'error');if(j.stop_reason==='refusal')throw new Error('Claude menolak permintaan ini');return (j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('')})},
+ {id:'gemini',n:'Gemini (Google)',m:'gemini-2.5-flash',call:(k,m,p)=>fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},body:JSON.stringify({contents:[{role:'user',parts:[{text:p}]}]})}).then(r=>r.json()).then(j=>{if(j.error)throw new Error(j.error.message);return (j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('')})},
+ {id:'grok',n:'Grok (xAI)',m:'grok-3-mini',call:(k,m,p)=>chat('https://api.x.ai/v1/chat/completions',k,m,p)}
+];
+function chat(u,k,m,p){return fetch(u,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+k},body:JSON.stringify({model:m,messages:[{role:'user',content:p}]})}).then(r=>r.json()).then(j=>{if(j.error)throw new Error(j.error.message||JSON.stringify(j.error));return j.choices?.[0]?.message?.content||''})}
+// Pembagian tugas: tiap langkah punya AI bawaan yang paling cocok, bisa diganti di kotaknya.
+const bhs=c=>c.kanal==='misteri'?'bahasa Inggris':'bahasa Indonesia';
+const STEPS=[
+ {id:'riset',ai:'gemini',n:'1. Riset dan referensi',why:'Gemini kuat di pengetahuan umum dan pencarian Google.',
+  p:(c)=>`Kamu periset untuk video YouTube ${bhs(c)}. Tulis hasil riset dalam bahasa Indonesia. Dari brief di bawah, tulis:\n1) Fakta utama yang akurat, masing-masing dengan sumber yang bisa dicek (nama situs atau buku).\n2) Daftar semua bangunan, hewan, benda, tempat dan karakter yang akan muncul, masing-masing dengan kata kunci untuk mencari foto referensi dan ciri yang wajib sama (bentuk, proporsi, bahan, warna, pakaian zaman).\n3) Hal yang sering salah kaprah soal topik ini.\nTandai fakta yang kamu tidak yakin.\n\nBRIEF:\n${c.brief}`},
+ {id:'naskah',ai:'claude',n:'2. Naskah VO',why:'Claude paling rapi menulis narasi panjang yang enak didengar.',
+  p:(c)=>`Tulis naskah voice over ${bhs(c)} untuk brief di bawah, berdasarkan riset yang sudah disetujui. Teks saja yang siap dibaca: tanpa judul bagian, tanpa arahan nada atau ekspresi, tanpa kurung siku. Ikuti durasi kanal (Shorts maksimal sekitar 116 detik bicara, video panjang 13-14 menit). Hook wajib: kalimat pertama (3 detik pertama) harus langsung bikin penasaran, tanpa salam atau basa-basi. Kalau kanalnya Fakta unik, wajib ada plot twist: fakta yang membalik dugaan penonton, disiapkan sejak awal dan dibuka menjelang akhir. Hanya pakai fakta dari riset.\n\nBRIEF:\n${c.brief}\n\nRISET:\n${c.riset}`},
+ {id:'hook',ai:'grok',n:'3. Cek hook dan fakta',why:'Grok tajam menilai apa yang bikin orang berhenti scroll.',
+  p:(c)=>`Periksa naskah VO di bawah. Bandingkan dengan riset: tandai kalimat yang tidak didukung riset. Nilai 3 detik pertama (hook wajib kuat) dan beri 3 pilihan pembuka yang lebih kuat. Kalau kanalnya Fakta unik, pastikan ada plot twist yang jelas; kalau belum ada atau lemah, perkuat dari riset. Lalu tulis ulang naskah lengkap versi perbaikan (teks saja, tanpa arahan nada, tanpa kurung siku) di bawah baris "NASKAH FINAL:", dalam ${bhs(c)}.\n\nRISET:\n${c.riset}\n\nNASKAH:\n${c.naskah}`},
+ {id:'meta',ai:'chatgpt',n:'4. Judul, deskripsi, tag',why:'ChatGPT konsisten membuat judul dan metadata YouTube yang rapi.',
+  p:(c)=>`Dari naskah final di bawah, buat metadata YouTube ${bhs(c)} (judul, deskripsi, hashtag dan tag semuanya ${bhs(c)}). Semuanya harus menarik dan bikin orang ingin klik, tapi jujur sesuai isi video. Balas HANYA JSON valid tanpa teks lain, dengan bentuk {"judul":[10 judul menarik, maksimal 100 karakter, kata kunci utama di depan],"deskripsi":"deskripsi 3 paragraf: kalimat pertama pemancing rasa penasaran, lalu isi singkat, sumber, dan bab bertimestamp kalau video panjang","hashtag":[3 sampai 5 hashtag diawali #, yang paling penting dulu],"tag":[15 tag]}.\n\nBRIEF:\n${c.brief}\n\nNASKAH FINAL:\n${c.final}`}
+];
+const MODE='file';
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const ctx={};let meta=null;
+function key(id){return ($('k_'+id)?.value||'').trim()}
+function model(id){return ($('m_'+id)?.value||'').trim()||AI.find(a=>a.id===id).m}
+async function run(i,catatan){
+ const s=STEPS[i],box=$('o_'+s.id),aiId=$('a_'+s.id).value,a=AI.find(x=>x.id===aiId);
+ if(!key(aiId)){box.value='Isi dulu kunci API '+a.n+' di bagian Kunci API.';$('kunci').open=true;return}
+ ctx.brief=$('out').textContent;ctx.kanal=$('kn').value;
+ let p=s.p(ctx);if(catatan)p+=`\n\nHASIL SEBELUMNYA:\n${box.value}\n\nREVISI DARI RYN (wajib diikuti):\n${catatan}`;
+ box.value='Menunggu jawaban '+a.n+'...';setState(s.id,'jalan');
+ try{box.value=await a.call(key(aiId),model(aiId),p)||'Jawaban kosong.';setState(s.id,'tunggu')}
+ catch(e){box.value='Gagal: '+(e.message||e)+'\nCek kunci API, nama model, dan sambungan internet.';setState(s.id,'gagal')}
+}
+function setState(id,st){const b=$('s_'+id);b.textContent={jalan:'Sedang dikerjakan',tunggu:'Menunggu persetujuanmu',ok:'Disetujui',gagal:'Gagal',belum:'Belum jalan'}[st];b.style.color=st==='ok'?'var(--sun)':st==='gagal'?'var(--acc)':'var(--mut)'}
+function approve(i){
+ const s=STEPS[i],v=$('o_'+s.id).value;ctx[s.id]=v;
+ if(s.id==='hook'){const m=v.split(/NASKAH FINAL:\s*/i);ctx.final=(m[1]||v).trim()}
+ if(s.id==='meta')fillMeta(v);
+ setState(s.id,'ok');
+ if(i+1<STEPS.length)run(i+1);else{$('prod').hidden=false;$('prodTxt').textContent=prodBrief()}
+}
+function prodBrief(){return `${ctx.brief}\n\nRiset dan referensi yang sudah disetujui:\n${ctx.riset}\n\nNaskah VO final yang sudah disetujui (pakai persis, buat suaranya sesuai aturan skill):\n${ctx.final}`}
+function fillMeta(t){try{const j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));meta=j;
+ $('yjPick').innerHTML=(j.judul||[]).map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('');$('yj').value=(j.judul||[''])[0];$('yd').value=(j.deskripsi||'')+((j.hashtag||[]).length?'\n\n'+j.hashtag.join(' '):'');$('yt2').value=(j.tag||[]).join(', ')}catch(e){}}
+if(MODE==='file'){
+ $('aiOn').hidden=false;
+ $('keys').innerHTML=AI.map(a=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px"><div><label for="k_${a.id}">Kunci ${a.n}</label><input id="k_${a.id}" type="password" autocomplete="off"></div><div><label for="m_${a.id}">Model</label><input id="m_${a.id}" autocomplete="off" placeholder="${a.m}"></div></div>`).join('')+`<label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="ing" style="width:auto;min-height:0"> Ingat kunci di perangkat ini</label><div class="row"><button class="btn s" id="hapus" type="button">Hapus semua kunci</button></div>`;
+ AI.forEach(a=>{const k=ls.get('svr-key-'+a.id);if(k){$('k_'+a.id).value=k;$('ing').checked=true}$('m_'+a.id).value=ls.get('svr-model-'+a.id)||'';
+  $('k_'+a.id).addEventListener('change',saveKeys);$('m_'+a.id).addEventListener('change',()=>ls.set('svr-model-'+a.id,$('m_'+a.id).value.trim()))});
+ function saveKeys(){AI.forEach(a=>{if($('ing').checked&&key(a.id))ls.set('svr-key-'+a.id,key(a.id));else ls.del('svr-key-'+a.id)})}
+ $('ing').addEventListener('change',saveKeys);
+ $('hapus').addEventListener('click',()=>{AI.forEach(a=>{ls.del('svr-key-'+a.id);$('k_'+a.id).value=''});$('ing').checked=false});
+ $('steps').innerHTML=STEPS.map((s,i)=>`<div class="kc"><div class="bar"><h3>${s.n}</h3><span id="s_${s.id}" class="note">Belum jalan</span></div><p class="note">${s.why}</p><label for="a_${s.id}">Dikerjakan oleh</label><select id="a_${s.id}">${AI.map(a=>`<option value="${a.id}"${a.id===s.ai?' selected':''}>${a.n}</option>`).join('')}</select><label for="o_${s.id}">Hasil (boleh kamu edit langsung)</label><textarea id="o_${s.id}" style="min-height:220px"></textarea><label for="r_${s.id}">Catatan revisi</label><input id="r_${s.id}" placeholder="Misalnya: pembukanya kurang misterius"><div class="row"><button class="btn p" data-ok="${i}" type="button">Setujui</button><button class="btn s" data-rev="${i}" type="button">Revisi</button><button class="btn s" data-run="${i}" type="button">Jalankan ulang</button></div></div>`).join('')+`<div class="kc" id="prod" hidden><div class="bar"><h3>5. Brief produksi untuk Claude</h3><button class="btn p" id="cp3" type="button">Salin</button></div><p class="note">Tempel ke Claude Duet. Claude membuat contoh 15 detik, lalu zip final untuk Studio Kreator Lab.</p><pre id="prodTxt"></pre></div>`;
+ $('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.ok)approve(+b.dataset.ok);
+  if(b.dataset.run)run(+b.dataset.run);
+  if(b.dataset.rev){const s=STEPS[+b.dataset.rev],n=$('r_'+s.id).value.trim();if(!n){$('r_'+s.id).focus();return}run(+b.dataset.rev,n)}
+  if(b.id==='cp3')navigator.clipboard.writeText($('prodTxt').textContent).then(()=>{b.textContent='Tersalin';setTimeout(()=>b.textContent='Salin',2000)},()=>{b.textContent='Pilih teksnya lalu salin'})});
+ $('mulai').addEventListener('click',()=>run(0));
+}else{$('aiOff').hidden=false}
+// YouTube: masuk dengan akun Google lewat Google Identity Services, token hanya di memori halaman.
+let tok=null,pending=false;let chName='';
+if(MODE==='file'&&location.protocol==='https:'){
+ $('ytOn').hidden=false;$('cid').value=ls.get('svr-cid')||'';
+ $('cid').addEventListener('change',()=>ls.set('svr-cid',$('cid').value.trim()));
+ $('yjPick').addEventListener('change',()=>{if(meta)$('yj').value=meta.judul[+$('yjPick').value]||''});
+ $('yp').addEventListener('change',()=>$('jw').hidden=$('yp').value!=='jadwal');
+ $('masuk').addEventListener('click',()=>{const id=$('cid').value.trim();if(!id){$('ytStat').textContent='Isi dulu Client ID.';return}
+  const go=()=>google.accounts.oauth2.initTokenClient({client_id:id,scope:'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly',callback:async r=>{if(r.error){$('ytStat').textContent='Gagal masuk: '+r.error;return}tok=r.access_token;chName='';$('masuk').textContent='Ganti akun atau kanal';try{const q=await fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true',{headers:{Authorization:'Bearer '+tok}});const d=await q.json();chName=d.items?.[0]?.snippet?.title||''}catch(e){}$('ytStat').textContent=chName?'Masuk sebagai kanal: '+chName+'. Sesi berlaku sekitar 1 jam.':'Sudah masuk, tapi nama kanalnya tidak terbaca. Pastikan akun Google-nya benar.'}}).requestAccessToken({prompt:'select_account'});
+  if(self.google?.accounts)go();else{const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.onload=go;sc.onerror=()=>$('ytStat').textContent='Gagal memuat Google.';document.head.appendChild(sc)}});
+ $('siap').addEventListener('click',()=>{
+  if(pending){upload();return}
+  const f=$('vf').files[0];if(!tok){$('yo').textContent='Masuk ke YouTube dulu.';return}if(!f){$('yo').textContent='Pilih file video dulu.';return}if(!$('yj').value.trim()){$('yo').textContent='Judul masih kosong.';return}const hint={bedah:'engginer-itu reeyn',misteri:'mister stickman',fakta:'berpetualang mencari fakta',sejarah:'reein-si-sejarawan'}[$('kn').value];if(!chName){$('yo').textContent='Nama kanal akun ini belum terbaca. Tekan Ganti akun atau kanal, lalu pilih akun Google kanalnya.';return}if(hint&&!chName.toLowerCase().includes(hint)){$('yo').textContent='Akun yang masuk adalah kanal '+chName+', tapi brief ini untuk '+K[$('kn').value].n+'. Tekan Ganti akun atau kanal dan pilih akun Google yang benar.';return}
+  const pv=$('yp').value;
+  $('cek').hidden=false;$('cek').innerHTML=`<h3>Cek sekali lagi</h3><ul style="color:var(--mut);padding-left:18px"><li>Kanal tujuan: ${esc(chName)}</li><li>File: ${esc(f.name)} (${(f.size/1048576).toFixed(1)} MB)</li><li>Judul: ${esc($('yj').value)}</li><li>Tayang: ${pv==='jadwal'?'terjadwal '+esc($('yw').value):esc($('yp').selectedOptions[0].text)}</li><li>Sampul: frame pembuka video (pilih di YouTube Studio kalau YouTube memilih frame lain)</li><li>Konten buatan AI: ditandai</li><li>Bahasa: ${$('kn').value==='misteri'?'Inggris (Mister stickman)':'Indonesia'}</li><li>Hashtag: ${esc(($('yd').value.match(/#[^\s#]+/g)||[]).join(' ')||'belum ada')}</li></ul>`;
+  $('siap').textContent='Setuju, unggah sekarang';pending=true});
+}else{$('ytOff').hidden=false}
+function upload(){
+ pending=false;$('siap').disabled=true;const f=$('vf').files[0],pv=$('yp').value;
+ const status={privacyStatus:pv==='jadwal'?'private':pv,selfDeclaredMadeForKids:false,containsSyntheticMedia:true};
+ if(pv==='jadwal'&&$('yw').value)status.publishAt=new Date($('yw').value).toISOString();
+ const lg=$('kn').value==='misteri'?'en':'id';
+ const body={snippet:{title:$('yj').value.trim(),description:$('yd').value,tags:$('yt2').value.split(',').map(x=>x.trim()).filter(Boolean),categoryId:'27',defaultLanguage:lg,defaultAudioLanguage:lg},status};
+ const bd='svr'+Date.now(),blob=new Blob([`--${bd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(body)}\r\n--${bd}\r\nContent-Type: ${f.type||'video/mp4'}\r\n\r\n`,f,`\r\n--${bd}--`]);
+ const x=new XMLHttpRequest();x.open('POST','https://www.googleapis.com/upload/youtube/v3/videos?uploadType=multipart&part=snippet,status');
+ x.setRequestHeader('Authorization','Bearer '+tok);x.setRequestHeader('Content-Type','multipart/related; boundary='+bd);
+ x.upload.onprogress=e=>{if(e.lengthComputable)$('yo').textContent='Mengunggah '+Math.round(e.loaded/e.total*100)+'%'};
+ x.onload=async()=>{let j={};try{j=JSON.parse(x.responseText)}catch(e){}
+  if(x.status>=300||!j.id){$('yo').textContent='Gagal unggah: '+(j.error?.message||x.status);$('siap').disabled=false;$('siap').textContent='Periksa sebelum unggah';return}
+  let t='Terunggah: https://youtu.be/'+j.id+'\nStatus: '+j.status?.privacyStatus+(j.status?.uploadStatus?' ('+j.status.uploadStatus+')':'');
+  try{await addRef({kanal:$('kn').value,jenis:JENIS_JADI,nama:$('yj').value.trim(),url:'https://youtu.be/'+j.id,catatan:'Tag: '+$('yt2').value.slice(0,200),auto:true});t+='\nVideo ini otomatis tersimpan di Referensi.'}catch(e){}
+  $('yo').textContent=t;$('siap').disabled=false;$('siap').textContent='Periksa sebelum unggah';$('cek').hidden=true};
+ x.onerror=()=>{$('yo').textContent='Sambungan putus saat mengunggah.';$('siap').disabled=false;$('siap').textContent='Periksa sebelum unggah'};
+ x.send(blob);
+}
+}
+</script>
+</body>
+</html>
