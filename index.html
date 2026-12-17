@@ -59,10 +59,11 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
 .note{font-size:13px;color:var(--mut);margin-top:8px}
 @media(max-width:820px){.hero,.brief{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.links a.kpill{border-color:var(--acc,#f0785a)}.links a.kpill.on{background:var(--acc,#f0785a);color:#1a0f0b}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Studio Video Reeyn</b><div class="links"><a href="#gaya">Gaya</a><a href="#kanal">Kanal</a><a href="#brief">Buat brief</a><a href="#ref">Referensi</a><a href="#ai">Otomasi AI</a><a href="#yt">YouTube</a><a href="#aturan">Aturan</a></div></div></nav>
+<nav><div class="wrap"><b>Studio Video Reeyn</b><div class="links"><a href="#yt" class="kpill" data-k="bedah">Engginer</a><a href="#yt" class="kpill" data-k="misteri">Mister Stickman</a><a href="#yt" class="kpill" data-k="fakta">Fakta Unik</a><a href="#yt" class="kpill" data-k="sejarah">Sejarawan</a><a href="#gaya">Gaya</a><a href="#kanal">Kanal</a><a href="#brief">Buat brief</a><a href="#ref">Referensi</a><a href="#ai">Otomasi AI</a><a href="#yt">YouTube</a><a href="#aturan">Aturan</a></div></div></nav>
 
 <section class="band"><div class="wrap hero">
  <div>
@@ -436,7 +437,7 @@ if(MODE==='file'&&location.protocol==='https:'){
  const KB=[['bedah','engginer-itu reeyn'],['misteri','mister stickman'],['fakta','berpetualang mencari fakta'],['sejarah','reein-si-sejarawan']];const tokCache={};
  const lblK=k=>(K[k]&&K[k].n)||KB.find(x=>x[0]===k)[1];
  $('kanalBtns').innerHTML=KB.map(([k])=>`<button class="btn s" type="button" data-k="${k}">${esc(lblK(k))}</button>`).join('');
- const tandai=k=>document.querySelectorAll('#kanalBtns button').forEach(b=>b.style.outline=b.dataset.k===k?'2px solid var(--acc,#f0785a)':'');
+ const tandai=k=>{document.querySelectorAll('#kanalBtns button').forEach(b=>b.style.outline=b.dataset.k===k?'2px solid var(--acc,#f0785a)':'');document.querySelectorAll('a.kpill').forEach(a=>a.classList.toggle('on',a.dataset.k===k))};
  function masukKanal(k){const id=$('cid').value.trim();if(!id){$('ytStat').textContent='Isi dulu Client ID.';return}
   if($('kn').querySelector(`option[value="${k}"]`)){$('kn').value=k;$('kn').dispatchEvent(new Event('change'))}tandai(k);
   const c=tokCache[k];if(c&&c.exp>Date.now()+60000){tok=c.tok;chName=c.ch;$('ytStat').textContent='Masuk sebagai kanal: '+chName+'.';return}
@@ -450,6 +451,7 @@ if(MODE==='file'&&location.protocol==='https:'){
     $('masuk').textContent='Ganti akun atau kanal';$('ytStat').textContent=ch?'Masuk sebagai kanal: '+ch+'.':'Sudah masuk, tapi nama kanalnya tidak terbaca.'}};
    if(email)opt.login_hint=email;google.accounts.oauth2.initTokenClient(opt).requestAccessToken(email?{prompt:''}:{prompt:'select_account'})};
   if(self.google?.accounts)go();else{const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.onload=go;sc.onerror=()=>$('ytStat').textContent='Gagal memuat Google.';document.head.appendChild(sc)}}
+ document.querySelectorAll('a.kpill').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();masukKanal(a.dataset.k)}));
  $('kanalBtns').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)masukKanal(b.dataset.k)});
  $('labelAI').addEventListener('click',async()=>{const st=$('labelStat');if(!tok){st.textContent='Masuk ke YouTube dulu (tombol di atas), lalu tekan lagi.';return}
   const H={Authorization:'Bearer '+tok},b=$('labelAI');b.disabled=true;
@@ -476,7 +478,7 @@ if(MODE==='file'&&location.protocol==='https:'){
   const pv=$('yp').value;
   $('cek').hidden=false;$('cek').innerHTML=`<h3>Cek sekali lagi</h3><ul style="color:var(--mut);padding-left:18px"><li>Kanal tujuan: ${esc(chName)}</li><li>File: ${esc(f.name)} (${(f.size/1048576).toFixed(1)} MB)</li><li>Judul: ${esc($('yj').value)}</li><li>Tayang: ${pv==='jadwal'?'terjadwal '+esc($('yw').value):esc($('yp').selectedOptions[0].text)}</li><li>Sampul: frame pembuka video (pilih di YouTube Studio kalau YouTube memilih frame lain)</li><li>Konten buatan AI: ditandai</li><li>Bahasa: ${$('kn').value==='misteri'?'Inggris (Mister stickman)':'Indonesia'}</li><li>Hashtag: ${esc(($('yd').value.match(/#[^\s#]+/g)||[]).join(' ')||'belum ada')}</li></ul>`;
   $('siap').textContent='Setuju, unggah sekarang';pending=true});
-}else{$('ytOff').hidden=false}
+}else{$('ytOff').hidden=false;document.querySelectorAll('a.kpill').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const k=a.dataset.k;if($('kn').querySelector(`option[value="${k}"]`)){$('kn').value=k;$('kn').dispatchEvent(new Event('change'))}document.querySelectorAll('a.kpill').forEach(x=>x.classList.toggle('on',x===a))}))}
 function upload(){
  pending=false;$('siap').disabled=true;const f=$('vf').files[0],pv=$('yp').value;
  const status={privacyStatus:pv==='jadwal'?'private':pv,selfDeclaredMadeForKids:false,containsSyntheticMedia:true};
