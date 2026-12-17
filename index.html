@@ -438,7 +438,7 @@ const JG={bedah:'Shorts bedah teknik, konstruksi dan engineering sekitar 2 menit
  misteri:'Video panjang 13-14 menit yang mengungkap misteri dunia (kapal hantu, orang hilang, fenomena aneh, legenda, kasus tak terpecahkan). Judul WAJIB bahasa Inggris dan terasa benar-benar misterius.',
  sejarah:'Video panjang 13-14 menit tentang sejarah kehidupan dan kejadian di bumi dari tahun 1 sampai sekarang. Bahasa Indonesia.'};
 let swReg=null;if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>swReg=r).catch(()=>{})}
-function mintaNotif(){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}
+window.mintaNotif=mintaNotif;function mintaNotif(){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}
 window.kabari=function(judul,isi){try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
  try{if(!('Notification' in window)||Notification.permission!=='granted')return;const o={body:isi,icon:'',tag:'svr-'+Date.now()};
   if(swReg&&swReg.showNotification)swReg.showNotification(judul,o);else new Notification(judul,o)}catch(e){}};
@@ -522,13 +522,13 @@ if(MODE==='file'&&location.protocol==='https:'){
   if($('kn').querySelector(`option[value="${k}"]`)){$('kn').value=k;$('kn').dispatchEvent(new Event('change'))}tandai(k);
   const c=tokCache[k];if(c&&c.exp>Date.now()+60000){tok=c.tok;chName=c.ch;$('ytStat').textContent='Masuk sebagai kanal: '+chName+'.';return}
   const hint=KB.find(x=>x[0]===k)[1],email=ls.get('svr-email-'+k)||'';
-  $('ytStat').textContent='Masuk ke '+lblK(k)+'...';
-  const go=()=>{const opt={client_id:id,scope:'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube email',callback:async r=>{if(r.error){$('ytStat').textContent='Gagal masuk: '+r.error;return}
+  $('ytStat').textContent='Masuk ke '+lblK(k)+'...';window.mintaNotif&&window.mintaNotif();
+  const go=()=>{const opt={client_id:id,scope:'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube email',callback:async r=>{if(r.error){$('ytStat').textContent='Gagal masuk: '+r.error;window.kabari&&window.kabari('Gagal masuk YouTube','Kanal '+lblK(k)+': '+r.error);return}
     let ch='',em='';try{const d=await(await fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true',{headers:{Authorization:'Bearer '+r.access_token}})).json();ch=d.items?.[0]?.snippet?.title||''}catch(e){}
     try{const u=await(await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+r.access_token}})).json();em=u.email||''}catch(e){}
-    if(ch&&!ch.toLowerCase().includes(hint)){ls.del('svr-email-'+k);$('ytStat').textContent='Akun yang dipilih adalah kanal '+ch+', bukan '+lblK(k)+'. Pencet tombol '+lblK(k)+' lagi dan pilih akun Google yang benar.';tok=null;chName='';return}
+    if(ch&&!ch.toLowerCase().includes(hint)){ls.del('svr-email-'+k);$('ytStat').textContent='Akun yang dipilih adalah kanal '+ch+', bukan '+lblK(k)+'. Pencet tombol '+lblK(k)+' lagi dan pilih akun Google yang benar.';window.kabari&&window.kabari('Akun salah','Yang masuk kanal '+ch+', bukan '+lblK(k)+'.');tok=null;chName='';return}
     tok=r.access_token;chName=ch;if(em)ls.set('svr-email-'+k,em);tokCache[k]={tok,ch,exp:Date.now()+(+r.expires_in||3600)*1000};
-    $('masuk').textContent='Ganti akun atau kanal';$('ytStat').textContent=ch?'Masuk sebagai kanal: '+ch+'.':'Sudah masuk, tapi nama kanalnya tidak terbaca.'}};
+    $('masuk').textContent='Ganti akun atau kanal';$('ytStat').textContent=ch?'Masuk sebagai kanal: '+ch+'.':'Sudah masuk, tapi nama kanalnya tidak terbaca.';window.kabari&&window.kabari(ch?'Berhasil masuk YouTube':'Masuk YouTube','Kanal '+(ch||lblK(k))+'. Pencet notif ini buat balik ke web.');$('ytStat').scrollIntoView({block:'center'})}};
    if(email)opt.login_hint=email;google.accounts.oauth2.initTokenClient(opt).requestAccessToken(email?{prompt:''}:{prompt:'select_account'})};
   if(self.google?.accounts)go();else{const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.onload=go;sc.onerror=()=>$('ytStat').textContent='Gagal memuat Google.';document.head.appendChild(sc)}}
  document.querySelectorAll('a.kpill').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();masukKanal(a.dataset.k)}));
