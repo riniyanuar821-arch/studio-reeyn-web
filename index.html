@@ -176,6 +176,8 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
    <label for="cid">Client ID Google (dari Google Cloud, sekali saja)</label><input id="cid" autocomplete="off" placeholder="xxxx.apps.googleusercontent.com">
    <div class="row"><button class="btn s" id="masuk" type="button">Masuk ke YouTube</button></div>
    <p class="note" id="ytStat">Belum masuk.</p>
+   <div class="row"><button class="btn s" id="labelAI" type="button">Nyalakan label AI</button></div>
+   <p class="note" id="labelStat">Memberi label "konten buatan AI" ke 50 video terbaru di kanal yang sedang masuk. Video yang sudah berlabel dilewati. Judul, privasi dan jadwalnya tidak berubah.</p>
    <label for="vf">File video (MP4)</label><input id="vf" type="file" accept="video/mp4,video/*">
    <label for="yj">Judul</label><select id="yjPick"></select><input id="yj" maxlength="100">
    <label for="yd">Deskripsi</label><textarea id="yd"></textarea>
@@ -427,8 +429,27 @@ if(MODE==='file'&&location.protocol==='https:'){
  $('yjPick').addEventListener('change',()=>{if(meta)$('yj').value=meta.judul[+$('yjPick').value]||''});
  $('yp').addEventListener('change',()=>$('jw').hidden=$('yp').value!=='jadwal');
  $('masuk').addEventListener('click',()=>{const id=$('cid').value.trim();if(!id){$('ytStat').textContent='Isi dulu Client ID.';return}
-  const go=()=>google.accounts.oauth2.initTokenClient({client_id:id,scope:'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly',callback:async r=>{if(r.error){$('ytStat').textContent='Gagal masuk: '+r.error;return}tok=r.access_token;chName='';$('masuk').textContent='Ganti akun atau kanal';try{const q=await fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true',{headers:{Authorization:'Bearer '+tok}});const d=await q.json();chName=d.items?.[0]?.snippet?.title||''}catch(e){}$('ytStat').textContent=chName?'Masuk sebagai kanal: '+chName+'. Sesi berlaku sekitar 1 jam.':'Sudah masuk, tapi nama kanalnya tidak terbaca. Pastikan akun Google-nya benar.'}}).requestAccessToken({prompt:'select_account'});
+  const go=()=>google.accounts.oauth2.initTokenClient({client_id:id,scope:'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube',callback:async r=>{if(r.error){$('ytStat').textContent='Gagal masuk: '+r.error;return}tok=r.access_token;chName='';$('masuk').textContent='Ganti akun atau kanal';try{const q=await fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true',{headers:{Authorization:'Bearer '+tok}});const d=await q.json();chName=d.items?.[0]?.snippet?.title||''}catch(e){}$('ytStat').textContent=chName?'Masuk sebagai kanal: '+chName+'. Sesi berlaku sekitar 1 jam.':'Sudah masuk, tapi nama kanalnya tidak terbaca. Pastikan akun Google-nya benar.'}}).requestAccessToken({prompt:'select_account'});
   if(self.google?.accounts)go();else{const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.onload=go;sc.onerror=()=>$('ytStat').textContent='Gagal memuat Google.';document.head.appendChild(sc)}});
+ $('labelAI').addEventListener('click',async()=>{const st=$('labelStat');if(!tok){st.textContent='Masuk ke YouTube dulu (tombol di atas), lalu tekan lagi.';return}
+  const H={Authorization:'Bearer '+tok},b=$('labelAI');b.disabled=true;
+  try{st.textContent='Membaca daftar video'+(chName?' kanal '+chName:'')+'...';
+   const c=await(await fetch('https://www.googleapis.com/youtube/v3/channels?part=contentDetails&mine=true',{headers:H})).json();if(c.error)throw new Error(c.error.message);
+   const up=c.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;if(!up)throw new Error('Daftar video kanal ini tidak ketemu.');
+   const p=await(await fetch('https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId='+up,{headers:H})).json();if(p.error)throw new Error(p.error.message);
+   const ids=(p.items||[]).map(x=>x.contentDetails.videoId);if(!ids.length){st.textContent='Kanal ini belum punya video.';return}
+   const v=await(await fetch('https://www.googleapis.com/youtube/v3/videos?part=status&id='+ids.join(','),{headers:H})).json();if(v.error)throw new Error(v.error.message);
+   const perlu=(v.items||[]).filter(x=>x.status.containsSyntheticMedia!==true);if(!perlu.length){st.textContent='Semua '+ids.length+' video terbaru sudah berlabel AI. Tidak ada yang perlu diubah.';return}
+   let ok=0,gagal=[];
+   for(const x of perlu){const s0=x.status,ns={privacyStatus:s0.privacyStatus,embeddable:s0.embeddable,license:s0.license,publicStatsViewable:s0.publicStatsViewable,containsSyntheticMedia:true};
+    if(s0.selfDeclaredMadeForKids!==undefined)ns.selfDeclaredMadeForKids=s0.selfDeclaredMadeForKids;else if(s0.madeForKids!==undefined)ns.selfDeclaredMadeForKids=s0.madeForKids;
+    if(s0.publishAt&&s0.privacyStatus==='private')ns.publishAt=s0.publishAt;
+    st.textContent='Memberi label '+(ok+gagal.length+1)+' dari '+perlu.length+'...';
+    const r=await(await fetch('https://www.googleapis.com/youtube/v3/videos?part=status',{method:'PUT',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({id:x.id,status:ns})})).json();
+    if(r.error)gagal.push(x.id+' ('+r.error.message+')');else ok++}
+   st.textContent='Selesai: '+ok+' video diberi label AI'+(gagal.length?'. Gagal '+gagal.length+': '+gagal.join('; ')+(gagal.some(g=>/insufficient|scope|permission/i.test(g))?'. Tekan Ganti akun atau kanal, izinkan semua akses, lalu coba lagi.':''):'.')}
+  catch(e){st.textContent='Gagal: '+(e.message||e)+(/insufficient|scope|permission/i.test(e.message||'')?' Tekan Ganti akun atau kanal, izinkan semua akses, lalu coba lagi.':'')}
+  finally{b.disabled=false}});
  $('siap').addEventListener('click',()=>{
   if(pending){upload();return}
   const f=$('vf').files[0];if(!tok){$('yo').textContent='Masuk ke YouTube dulu.';return}if(!f){$('yo').textContent='Pilih file video dulu.';return}if(!$('yj').value.trim()){$('yo').textContent='Judul masih kosong.';return}const hint={bedah:'engginer-itu reeyn',misteri:'mister stickman',fakta:'berpetualang mencari fakta',sejarah:'reein-si-sejarawan'}[$('kn').value];if(!chName){$('yo').textContent='Nama kanal akun ini belum terbaca. Tekan Ganti akun atau kanal, lalu pilih akun Google kanalnya.';return}if(hint&&!chName.toLowerCase().includes(hint)){$('yo').textContent='Akun yang masuk adalah kanal '+chName+', tapi brief ini untuk '+K[$('kn').value].n+'. Tekan Ganti akun atau kanal dan pilih akun Google yang benar.';return}
