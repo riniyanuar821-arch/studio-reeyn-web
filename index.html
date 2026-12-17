@@ -59,13 +59,15 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
 .note{font-size:13px;color:var(--mut);margin-top:8px}
 @media(max-width:820px){.hero,.brief{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body.simpel .lengkap{display:none!important}body.simpel:not(.atur) .atur{display:none!important}#setBtn{cursor:pointer}body.simpel .brief.satu{grid-template-columns:minmax(0,1fr)}#panduan ol{margin:8px 0 0;padding-left:22px;font-size:17px;line-height:1.7}#modeBtn{cursor:pointer}
 .links a.kpill{border-color:var(--acc,#f0785a)}.links a.kpill.on{background:var(--acc,#f0785a);color:#1a0f0b}
 </style>
 </head>
-<body>
-<nav><div class="wrap"><b>Studio Video Reeyn</b><div class="links"><a href="#yt" class="kpill" data-k="bedah">Engginer</a><a href="#yt" class="kpill" data-k="misteri">Mister Stickman</a><a href="#yt" class="kpill" data-k="fakta">Fakta Unik</a><a href="#yt" class="kpill" data-k="sejarah">Sejarawan</a><a href="#gaya">Gaya</a><a href="#kanal">Kanal</a><a href="#brief">Buat brief</a><a href="#ref">Referensi</a><a href="#ai">Otomasi AI</a><a href="#yt">YouTube</a><a href="#aturan">Aturan</a></div></div></nav>
+<body class="simpel">
+<nav><div class="wrap"><b>Studio Video Reeyn</b><div class="links"><a href="#yt" class="kpill" data-k="bedah">Engginer</a><a href="#yt" class="kpill" data-k="misteri">Mister Stickman</a><a href="#yt" class="kpill" data-k="fakta">Fakta Unik</a><a href="#yt" class="kpill" data-k="sejarah">Sejarawan</a><a href="#gaya" class="lengkap">Gaya</a><a href="#kanal" class="lengkap">Kanal</a><a href="#brief" class="lengkap">Buat brief</a><a href="#ref" class="lengkap">Referensi</a><a href="#ai" class="lengkap">Otomasi AI</a><a href="#yt" class="lengkap">YouTube</a><a href="#aturan" class="lengkap">Aturan</a><a id="setBtn" role="button">Pengaturan</a><a id="modeBtn" role="button">Mode lengkap</a></div></div></nav>
 
-<section class="band"><div class="wrap hero">
+<section class="band" id="panduan"><div class="wrap"><div class="kc"><h2 style="margin:0">Cara bikin video (4 langkah)</h2><ol><li>Pencet nama kanal di menu atas.</li><li>Tulis ide atau judul di kotak di bawah.</li><li>Pencet <b>Mulai</b>, lalu setujui tiap langkah.</li><li>Pilih file MP4, lalu pencet <b>Periksa sebelum unggah</b>.</li></ol><p class="note">Mau kirim referensi? Pencet <b>Pengaturan</b> di atas, pilih kanalnya, lalu simpan. Menu lain (gaya, aturan) ada di <b>Mode lengkap</b>.</p></div></div></section>
+<section class="band lengkap"><div class="wrap hero">
  <div>
   <h1>Setiap bangunan dicari dulu, baru dibangun</h1>
   <p>Satu studio untuk empat kanal Ryn. Pilih gaya, tulis topik, dan studio menyusun perintah lengkap untuk Claude: riset referensi, contoh 15 detik, lalu zip final yang langsung bisa dirender di Studio Kreator Lab.</p>
@@ -102,13 +104,13 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
  </svg>
 </div></section>
 
-<section class="band k" id="gaya"><div class="wrap">
+<section class="band k lengkap" id="gaya"><div class="wrap">
  <h2>Lima belas gaya visual</h2>
  <p class="lead">Ketuk satu gaya untuk memakainya di brief. Nama di kurung adalah gaya Studio Kreator Lab yang dipakai sebagai mesinnya.</p>
  <div class="grid" id="styles"></div>
 </div></section>
 
-<section class="band" id="kanal"><div class="wrap">
+<section class="band lengkap" id="kanal"><div class="wrap">
  <h2>Empat kanal, aturannya masing-masing</h2>
  <p class="lead">Aturan semua kanal tetap berlaku: cari referensi dulu, detail penuh, cahaya lembut, kamera pelan.</p>
  <div class="kanal" id="kanals"></div>
@@ -116,26 +118,26 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
 
 <section class="band k" id="brief"><div class="wrap">
  <h2>Buat brief video</h2>
- <p class="lead">Isi tiga hal, salin hasilnya, lalu tempel ke Claude yang punya skill studio-video-reeyn dan Kreator Lab.</p>
- <div class="brief">
+ <p class="lead lengkap">Isi tiga hal, salin hasilnya, lalu tempel ke Claude yang punya skill studio-video-reeyn dan Kreator Lab.</p>
+ <div class="brief satu">
   <form id="f">
-   <label for="kn">Kanal</label><select id="kn"></select>
-   <label for="gy">Gaya visual</label><select id="gy"></select>
-   <label for="tp">Topik atau judul</label><textarea id="tp" placeholder="Contoh: kenapa piramid Giza tetap berdiri 4.500 tahun">Kenapa piramid Giza tetap berdiri 4.500 tahun</textarea>
-   <label for="wk">Waktu dan suasana</label>
+   <span class="lengkap"><label for="kn">Kanal</label><select id="kn"></select>
+   <label for="gy">Gaya visual</label><select id="gy"></select></span>
+   <label for="tp">Ide atau judul video</label><textarea id="tp" placeholder="Contoh: kenapa piramid Giza tetap berdiri 4.500 tahun">Kenapa piramid Giza tetap berdiri 4.500 tahun</textarea>
+   <span class="lengkap"><label for="wk">Waktu dan suasana</label>
    <select id="wk"><option>Ikuti cerita</option><option>Pagi cerah</option><option>Siang terik</option><option>Senja hangat</option><option>Redup berkabut senja</option><option>Malam</option></select>
    <label for="cat">Catatan tambahan (boleh kosong)</label><input id="cat" placeholder="Misalnya: fokus ke batu dalamnya">
-   <p class="note">Topik di atas contoh, ganti dengan milikmu.</p>
+   <p class="note">Topik di atas contoh, ganti dengan milikmu.</p></span>
   </form>
-  <div>
+  <div class="lengkap">
    <div class="bar"><h3>Perintah untuk Claude</h3><button class="btn p" id="cp" type="button">Salin</button></div>
    <pre id="out"></pre>
   </div>
  </div>
 </div></section>
 
-<section class="band" id="ref"><div class="wrap">
- <h2>Referensi</h2>
+<section class="band atur" id="ref"><div class="wrap">
+ <h2>Pengaturan: referensi per kanal</h2>
  <p class="lead">Tambahkan referensi milikmu: video, foto, sound efek, bangunan, tokoh, tempat. Referensi kanal yang dipilih otomatis ikut masuk ke brief dan ke empat AI sebagai patokan. Video yang sudah terunggah ke YouTube lewat halaman ini otomatis tersimpan di sini juga. Semua tersimpan hanya di browser perangkat ini.</p>
  <div class="brief">
   <form onsubmit="return false">
@@ -159,7 +161,7 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
 
 <section class="band k" id="ai"><div class="wrap">
  <h2>Otomasi: empat AI, kamu tinggal setujui</h2>
- <p class="lead">Isi brief di atas, lalu tekan Mulai. Tiap langkah dikerjakan AI yang paling cocok, dan langkah berikutnya baru jalan setelah kamu setujui.</p>
+ <p class="lead lengkap">Isi brief di atas, lalu tekan Mulai. Tiap langkah dikerjakan AI yang paling cocok, dan langkah berikutnya baru jalan setelah kamu setujui.</p>
  <div id="aiOff" class="kc" hidden><h3>Di halaman Claude ini AI luar dan YouTube tidak bisa dipanggil</h3><p class="note" style="font-size:15px">Halaman di Claude memblokir sambungan ke situs lain. Pakai file <b>studio-video-reeyn-web.html</b> yang dikirim Claude. Untuk empat AI, file itu cukup dibuka di Chrome. Untuk unggah ke YouTube, file itu harus dipasang dulu di alamat web (gratis lewat GitHub Pages), karena Google tidak mau masuk dari file lokal.</p></div>
  <div id="aiOn" hidden>
   <details class="kc" id="kunci"><summary style="cursor:pointer;font-weight:600">Kunci API dan model (tersimpan hanya di perangkat ini)</summary><div id="keys"></div><p class="note">Kunci dikirim langsung dari perangkatmu ke situs AI-nya, tidak lewat Claude. Pemakaian dihitung di akun AI kamu.</p></details>
@@ -170,16 +172,16 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
 
 <section class="band" id="yt"><div class="wrap">
  <h2>Unggah ke YouTube</h2>
- <p class="lead">Setelah video dirender di Studio Kreator Lab, pilih file MP4-nya di sini. Judul, deskripsi, hashtag dan tag terisi dari langkah 4. Keempat kanal memakai akun Google yang berbeda, jadi masuk dengan akun kanal yang sesuai brief; halaman ini menolak unggah kalau kanalnya tidak cocok. Sampul sudah menyatu di frame pembuka video, jadi tidak perlu unggah gambar sampul terpisah. Tidak ada yang terunggah sebelum kamu menekan tombol setuju.</p>
+ <p class="lead lengkap">Setelah video dirender di Studio Kreator Lab, pilih file MP4-nya di sini. Judul, deskripsi, hashtag dan tag terisi dari langkah 4. Keempat kanal memakai akun Google yang berbeda, jadi masuk dengan akun kanal yang sesuai brief; halaman ini menolak unggah kalau kanalnya tidak cocok. Sampul sudah menyatu di frame pembuka video, jadi tidak perlu unggah gambar sampul terpisah. Tidak ada yang terunggah sebelum kamu menekan tombol setuju.</p>
  <div id="ytOff" class="kc" hidden><p class="note" style="font-size:15px">Bagian ini aktif di file web yang sudah dipasang di alamat https (misalnya GitHub Pages).</p></div>
  <div id="ytOn" class="brief" hidden>
   <form onsubmit="return false">
-   <label for="cid">Client ID Google (dari Google Cloud, sekali saja)</label><input id="cid" autocomplete="off" placeholder="xxxx.apps.googleusercontent.com">
-   <label>Pilih kanal (sekali pilih akun per kanal, setelah itu tinggal pencet)</label><div class="row" id="kanalBtns" style="flex-wrap:wrap;gap:8px"></div>
-   <div class="row"><button class="btn s" id="masuk" type="button">Masuk ke YouTube</button></div>
+   <span id="cidBox"><label for="cid">Client ID Google (dari Google Cloud, sekali saja)</label><input id="cid" autocomplete="off" placeholder="xxxx.apps.googleusercontent.com"></span>
+   <span class="lengkap"><label>Pilih kanal (sekali pilih akun per kanal, setelah itu tinggal pencet)</label><div class="row" id="kanalBtns" style="flex-wrap:wrap;gap:8px"></div>
+   <div class="row"><button class="btn s" id="masuk" type="button">Masuk ke YouTube</button></div></span>
    <p class="note" id="ytStat">Belum masuk.</p>
-   <div class="row"><button class="btn s" id="labelAI" type="button">Nyalakan label AI</button></div>
-   <p class="note" id="labelStat">Memberi label "konten buatan AI" ke 50 video terbaru di kanal yang sedang masuk. Video yang sudah berlabel dilewati. Judul, privasi dan jadwalnya tidak berubah.</p>
+   <div class="row lengkap"><button class="btn s" id="labelAI" type="button">Nyalakan label AI</button></div>
+   <p class="note lengkap" id="labelStat">Memberi label "konten buatan AI" ke 50 video terbaru di kanal yang sedang masuk. Video yang sudah berlabel dilewati. Judul, privasi dan jadwalnya tidak berubah.</p>
    <label for="vf">File video (MP4)</label><input id="vf" type="file" accept="video/mp4,video/*">
    <label for="yj">Judul</label><select id="yjPick"></select><input id="yj" maxlength="100">
    <label for="yd">Deskripsi</label><textarea id="yd"></textarea>
@@ -196,7 +198,7 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
  </div>
 </div></section>
 
-<section class="band k" id="aturan"><div class="wrap">
+<section class="band k lengkap" id="aturan"><div class="wrap">
  <h2>Aturan yang wajib</h2>
  <p class="lead">Dari jawaban Ryn tanggal 16 Desember 2026. Ikut terbawa di setiap brief.</p>
  <ul class="rules" id="rules"></ul>
@@ -428,7 +430,7 @@ if(MODE==='file'){
 let tok=null,pending=false;let chName='';
 if(MODE==='file'&&location.protocol==='https:'){
  $('ytOn').hidden=false;$('cid').value=ls.get('svr-cid')||'';
- $('cid').addEventListener('change',()=>ls.set('svr-cid',$('cid').value.trim()));
+ $('cid').addEventListener('change',()=>ls.set('svr-cid',$('cid').value.trim()));if($('cid').value.trim())$('cidBox').classList.add('lengkap');
  $('yjPick').addEventListener('change',()=>{if(meta)$('yj').value=meta.judul[+$('yjPick').value]||''});
  $('yp').addEventListener('change',()=>$('jw').hidden=$('yp').value!=='jadwal');
  $('masuk').addEventListener('click',()=>{const id=$('cid').value.trim();if(!id){$('ytStat').textContent='Isi dulu Client ID.';return}
@@ -499,5 +501,6 @@ function upload(){
 }
 }
 </script>
+<script>(function(){const ls2=localStorage,b=document.body,m=document.getElementById('modeBtn');function set(on){b.classList.toggle('simpel',!on);m.textContent=on?'Mode simpel':'Mode lengkap';try{on?ls2.setItem('svr-lengkap','1'):ls2.removeItem('svr-lengkap')}catch(e){}}set(!!ls2.getItem('svr-lengkap'));m.addEventListener('click',()=>set(b.classList.contains('simpel')));const sb=document.getElementById('setBtn');sb.addEventListener('click',()=>{const on=!b.classList.contains('atur')||!b.classList.contains('simpel');b.classList.add('atur');if(on)document.getElementById('ref').scrollIntoView({behavior:'smooth'});})})();</script>
 </body>
 </html>
