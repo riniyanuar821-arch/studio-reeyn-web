@@ -382,7 +382,7 @@ const MODE='file';
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const ctx={};let meta=null;
 function key(id){return ($('k_'+id)?.value||'').trim()}
-function model(id){return ($('m_'+id)?.value||'').trim()||AI.find(a=>a.id===id).m}
+function model(id){let v=($('m_'+id)?.value||'').trim().replace(/^models\//,'');if(v&&!/^[a-z][a-z0-9.\-]*$/i.test(v)){v='';const el=$('m_'+id);if(el){el.value='';ls.set('svr-model-'+id,'')}}return v||AI.find(a=>a.id===id).m}
 async function run(i,catatan){
  const s=STEPS[i],box=$('o_'+s.id),aiId=$('a_'+s.id).value,a=AI.find(x=>x.id===aiId);
  if(!key(aiId)){box.value='Isi dulu kunci API '+a.n+' di bagian Kunci API.';$('kunci').open=true;return}
@@ -405,7 +405,7 @@ function fillMeta(t){try{const j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf
  $('yjPick').innerHTML=(j.judul||[]).map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('');$('yj').value=(j.judul||[''])[0];$('yd').value=(j.deskripsi||'')+((j.hashtag||[]).length?'\n\n'+j.hashtag.join(' '):'');$('yt2').value=(j.tag||[]).join(', ')}catch(e){}}
 if(MODE==='file'){
  $('aiOn').hidden=false;
- $('keys').innerHTML=AI.map(a=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px"><div><label for="k_${a.id}">Kunci ${a.n}</label><input id="k_${a.id}" type="password" autocomplete="off"></div><div><label for="m_${a.id}">Model</label><input id="m_${a.id}" autocomplete="off" placeholder="${a.m}"></div></div>`).join('')+`<label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="ing" style="width:auto;min-height:0"> Ingat kunci di perangkat ini</label><div class="row"><button class="btn s" id="hapus" type="button">Hapus semua kunci</button></div>`;
+ $('keys').innerHTML=AI.map(a=>`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px"><div><label for="k_${a.id}">Kunci ${a.n}</label><input id="k_${a.id}" type="password" autocomplete="off"></div><div><label for="m_${a.id}">Model</label><input id="m_${a.id}" autocomplete="off" placeholder="${a.m}"><div class="note">Boleh dikosongkan. Jangan isi kunci di sini.</div></div></div>`).join('')+`<label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="ing" style="width:auto;min-height:0"> Ingat kunci di perangkat ini</label><div class="row"><button class="btn s" id="hapus" type="button">Hapus semua kunci</button></div>`;
  AI.forEach(a=>{const k=ls.get('svr-key-'+a.id);if(k){$('k_'+a.id).value=k;$('ing').checked=true}$('m_'+a.id).value=ls.get('svr-model-'+a.id)||'';
   $('k_'+a.id).addEventListener('change',saveKeys);$('m_'+a.id).addEventListener('change',()=>ls.set('svr-model-'+a.id,$('m_'+a.id).value.trim()))});
  function saveKeys(){AI.forEach(a=>{if($('ing').checked&&key(a.id))ls.set('svr-key-'+a.id,key(a.id));else ls.del('svr-key-'+a.id)})}
