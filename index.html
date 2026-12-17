@@ -60,13 +60,25 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
 @media(max-width:820px){.hero,.brief{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 body.simpel .lengkap{display:none!important}body.simpel:not(.atur) .atur{display:none!important}#setBtn{cursor:pointer}body.simpel .brief.satu{grid-template-columns:minmax(0,1fr)}#panduan ol{margin:8px 0 0;padding-left:22px;font-size:17px;line-height:1.7}#modeBtn{cursor:pointer}
+
+/* bento grid */
+body{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:14px;row-gap:14px;padding:0 14px 14px;align-content:start}
+body>nav{grid-column:1/-1;margin:0 -14px}
+body>script{display:none}
+body>section.band,body>footer.band{grid-column:span 6;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,32px)}
+body>footer.band{background:transparent;border:0;color:var(--mut);font-size:14px}
+@media(min-width:900px){body>#brief,body>#ai{grid-column:span 3}body>#ai .brief,body>#brief .brief{grid-template-columns:minmax(0,1fr)}}
+.bento4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.bento4>div{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:16px;font-size:16px;line-height:1.4}
+.bento4 b.n{display:block;font:700 34px Sora,Inter;color:var(--acc);margin-bottom:6px}
+@media(max-width:820px){.bento4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .links a.kpill{border-color:var(--acc,#f0785a)}.links a.kpill.on{background:var(--acc,#f0785a);color:#1a0f0b}
 </style>
 </head>
 <body class="simpel">
 <nav><div class="wrap"><b>Studio Video Reeyn</b><div class="links"><a href="#yt" class="kpill" data-k="bedah">Engginer</a><a href="#yt" class="kpill" data-k="misteri">Mister Stickman</a><a href="#yt" class="kpill" data-k="fakta">Fakta Unik</a><a href="#yt" class="kpill" data-k="sejarah">Sejarawan</a><a href="#gaya" class="lengkap">Gaya</a><a href="#kanal" class="lengkap">Kanal</a><a href="#brief" class="lengkap">Buat brief</a><a href="#ref" class="lengkap">Referensi</a><a href="#ai" class="lengkap">Otomasi AI</a><a href="#yt" class="lengkap">YouTube</a><a href="#aturan" class="lengkap">Aturan</a><a id="setBtn" role="button">Pengaturan</a><a id="modeBtn" role="button">Mode lengkap</a></div></div></nav>
 
-<section class="band" id="panduan"><div class="wrap"><div class="kc"><h2 style="margin:0">Cara bikin video (4 langkah)</h2><ol><li>Pencet nama kanal di menu atas.</li><li>Tulis ide atau judul di kotak di bawah.</li><li>Pencet <b>Mulai</b>, lalu setujui tiap langkah.</li><li>Pilih file MP4, lalu pencet <b>Periksa sebelum unggah</b>.</li></ol><p class="note">Mau kirim referensi? Pencet <b>Pengaturan</b> di atas, pilih kanalnya, lalu simpan. Menu lain (gaya, aturan) ada di <b>Mode lengkap</b>.</p></div></div></section>
+<section class="band" id="panduan"><div class="wrap"><div><h2 style="margin:0">Cara bikin video</h2><div class="bento4"><div><b class="n">1</b>Pencet nama kanal di menu atas.</div><div><b class="n">2</b>Tulis ide atau judul di kotak bawah.</div><div><b class="n">3</b>Pencet <b>Mulai</b>, lalu setujui tiap langkah.</div><div><b class="n">4</b>Pilih file MP4, lalu pencet <b>Periksa sebelum unggah</b>.</div></div><p class="note">Mau kirim referensi? Pencet <b>Pengaturan</b> di atas, pilih kanalnya, lalu simpan. Menu lain (gaya, aturan) ada di <b>Mode lengkap</b>.</p></div></div></section>
 <section class="band lengkap"><div class="wrap hero">
  <div>
   <h1>Setiap bangunan dicari dulu, baru dibangun</h1>
