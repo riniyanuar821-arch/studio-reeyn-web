@@ -16,7 +16,7 @@ h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px);margin-bot
 a{color:var(--sky)}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-nav{position:sticky;top:0;z-index:5;background:#0c1a16ee;border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:#0c1a16;border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:12px max(5vw,16px)}
 nav b{font-family:Sora;font-size:18px;margin-right:auto;white-space:nowrap;flex:0 0 auto}
 nav .links{display:flex;gap:18px;overflow-x:auto;flex:0 1 auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -382,7 +382,7 @@ const MODE='file';
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const ctx={};let meta=null;
 function key(id){return ($('k_'+id)?.value||'').trim()}
-function model(id){let v=($('m_'+id)?.value||'').trim().replace(/^models\//,'');if(v&&!/^[a-z][a-z0-9.\-]*$/i.test(v)){v='';const el=$('m_'+id);if(el){el.value='';ls.set('svr-model-'+id,'')}}return v||AI.find(a=>a.id===id).m}
+function model(id){let v=($('m_'+id)?.value||'').trim().replace(/^models\//,'');if(v&&(!/^[a-z][a-z0-9.\-]*$/i.test(v)||/^AIza/.test(v))){v='';const el=$('m_'+id);if(el){el.value='';ls.set('svr-model-'+id,'')}}return v||AI.find(a=>a.id===id).m}
 async function run(i,catatan){
  const s=STEPS[i],box=$('o_'+s.id),aiId=$('a_'+s.id).value,a=AI.find(x=>x.id===aiId);
  if(!key(aiId)){box.value='Isi dulu kunci API '+a.n+' di bagian Kunci API.';$('kunci').open=true;return}
