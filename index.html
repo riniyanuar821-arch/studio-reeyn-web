@@ -418,12 +418,12 @@ catch(e){if(window.svrAuto){window.svrAutoGagal=true;window.kabari&&window.kabar
 function setState(id,st){const b=$('s_'+id);b.textContent={jalan:'Sedang dikerjakan',tunggu:'Menunggu persetujuanmu',ok:'Disetujui',gagal:'Gagal',belum:'Belum jalan'}[st];b.style.color=st==='ok'?'var(--sun)':st==='gagal'?'var(--acc)':'var(--mut)'}
 function approve(i){
  const s=STEPS[i],v=$('o_'+s.id).value;ctx[s.id]=v;
- if(s.id==='hook'){const m=v.split(/NASKAH FINAL:\s*/i);ctx.final=(m[1]||v).trim()}
+ if(s.id==='hook'){const m=v.split(/#*\s*\**\s*NASKAH FINAL\s*\**\s*:?\s*\**/i);ctx.final=(m.length>1?m[m.length-1]:v).replace(/^[\s*#:-]+/,'').trim()}
  if(s.id==='meta')fillMeta(v);
  setState(s.id,'ok');
  if(i+1<STEPS.length)run(i+1);else{$('prod').hidden=false;$('prodTxt').textContent=prodBrief();if(window.svrSelesai)window.svrSelesai()}
 }
-function prodBrief(){return `${ctx.brief}\n\nRiset dan referensi yang sudah disetujui:\n${ctx.riset}\n\nNaskah VO final yang sudah disetujui (pakai persis, buat suaranya sesuai aturan skill):\n${ctx.final}`}
+function prodBrief(){let m='';try{const t=ctx.meta||'',j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));m=`\n\nMetadata YouTube usulan:\nJudul: ${(j.judul||[]).slice(0,5).join(' | ')}\nDeskripsi: ${j.deskripsi||''}\nHashtag: ${(j.hashtag||[]).join(' ')}\nTag: ${(j.tag||[]).join(', ')}`}catch(e){if(ctx.meta)m='\n\nMetadata YouTube usulan:\n'+ctx.meta}return `${ctx.brief}\n\nRiset dan referensi yang sudah disetujui:\n${ctx.riset}\n\nNaskah VO final yang sudah disetujui (pakai persis, buat suaranya sesuai aturan skill):\n${ctx.final}${m}`}
 function fillMeta(t){try{const j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));meta=j;
  $('yjPick').innerHTML=(j.judul||[]).map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('');$('yj').value=(j.judul||[''])[0];$('yd').value=(j.deskripsi||'')+((j.hashtag||[]).length?'\n\n'+j.hashtag.join(' '):'');$('yt2').value=(j.tag||[]).join(', ')}catch(e){}}
 if(MODE==='file'){
