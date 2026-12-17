@@ -411,7 +411,7 @@ async function run(i,catatan){
  let p=s.p(ctx);if(catatan)p+=`\n\nHASIL SEBELUMNYA:\n${box.value}\n\nREVISI DARI RYN (wajib diikuti):\n${catatan}`;
  box.value='Menunggu jawaban '+a.n+'...';setState(s.id,'jalan');
  try{box.value=await a.call(key(aiId),model(aiId),p)||'Jawaban kosong.';setState(s.id,'tunggu');if(window.svrAuto){if(i+1>=STEPS.length)window.svrAuto=false;approve(i)}}
-catch(e){if(window.svrAuto){window.svrAutoGagal=true;setTimeout(()=>window.drawAntreG&&window.drawAntreG(),0)}window.svrAuto=false;box.value='Gagal: '+(e.message||e)+(e.lengkap||/Kunci API Gemini/.test(e.message||'')?'':'\nCek kunci API, nama model, dan sambungan internet.');setState(s.id,'gagal')}
+catch(e){if(window.svrAuto){window.svrAutoGagal=true;window.kabari&&window.kabari('Proses video berhenti','Langkah '+s.n+' gagal. Buka web dan tekan Jalankan ulang.');setTimeout(()=>window.drawAntreG&&window.drawAntreG(),0)}window.svrAuto=false;box.value='Gagal: '+(e.message||e)+(e.lengkap||/Kunci API Gemini/.test(e.message||'')?'':'\nCek kunci API, nama model, dan sambungan internet.');setState(s.id,'gagal')}
 }
 function setState(id,st){const b=$('s_'+id);b.textContent={jalan:'Sedang dikerjakan',tunggu:'Menunggu persetujuanmu',ok:'Disetujui',gagal:'Gagal',belum:'Belum jalan'}[st];b.style.color=st==='ok'?'var(--sun)':st==='gagal'?'var(--acc)':'var(--mut)'}
 function approve(i){
@@ -435,6 +435,11 @@ const JG={bedah:'Shorts bedah teknik, konstruksi dan engineering sekitar 2 menit
  fakta:'Shorts fakta unik sekitar 2 menit dari apa saja di bumi (sejarah kuno, Romawi, abad pertengahan, kejadian tahun ini, hewan, tumbuhan). Wajib ada plot twist. Bahasa Indonesia.',
  misteri:'Video panjang 13-14 menit yang mengungkap misteri dunia (kapal hantu, orang hilang, fenomena aneh, legenda, kasus tak terpecahkan). Judul WAJIB bahasa Inggris dan terasa benar-benar misterius.',
  sejarah:'Video panjang 13-14 menit tentang sejarah kehidupan dan kejadian di bumi dari tahun 1 sampai sekarang. Bahasa Indonesia.'};
+let swReg=null;if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>swReg=r).catch(()=>{})}
+function mintaNotif(){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}
+window.kabari=function(judul,isi){try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
+ try{if(!('Notification' in window)||Notification.permission!=='granted')return;const o={body:isi,icon:'',tag:'svr-'+Date.now()};
+  if(swReg&&swReg.showNotification)swReg.showNotification(judul,o);else new Notification(judul,o)}catch(e){}};
 function jgEsc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 let jgData=null,jgK=null;
 function jgPilihK(k){jgK=k;document.querySelectorAll('#jgKanal button').forEach(b=>b.style.outline=b.dataset.k===k?'2px solid var(--acc,#f0785a)':'')}
@@ -451,8 +456,8 @@ async function jgCari(lagi){
   const j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));if(!j.judul||!j.judul.length)throw new Error('Gemini tidak memberi judul.');
   jgData={k,topik:j.topik||'',judul:j.judul.slice(0,10)};ls.set('svr-jg-'+k,JSON.stringify(hist.concat(jgData.judul).slice(-120)));
   info.textContent=K[k].n+': '+jgData.topik+(j.sumber?' (sumber: '+j.sumber+')':'');
-  list.innerHTML=jgData.judul.map((x,i)=>`<button type="button" data-i="${i}">${i+1}. ${jgEsc(x)}</button>`).join('');$('jgLagi').hidden=false}
- catch(e){info.textContent='Gagal: '+(e.message||e)}
+  list.innerHTML=jgData.judul.map((x,i)=>`<button type="button" data-i="${i}">${i+1}. ${jgEsc(x)}</button>`).join('');$('jgLagi').hidden=false;window.kabari('10 judul '+K[k].n+' sudah siap','Buka Studio Video Reeyn dan pilih satu judul.')}
+ catch(e){info.textContent='Gagal: '+(e.message||e);window.kabari('Riset judul '+K[k].n+' gagal',String(e.message||e).slice(0,120))}
  $('jgCari').disabled=false;$('jgLagi').disabled=false;
 }
 const AQ={get:()=>JSON.parse(ls.get('svr-antre')||'[]'),set:v=>ls.set('svr-antre',JSON.stringify(v))},AH={get:()=>JSON.parse(ls.get('svr-hasil')||'[]'),set:v=>ls.set('svr-hasil',JSON.stringify(v.slice(-8)))};
@@ -469,18 +474,18 @@ $('antreBox').addEventListener('click',e=>{const b=e.target.closest('button');if
  if(b.dataset.hapusq){const q=AQ.get();q.splice(+b.dataset.hapusq,1);AQ.set(q);drawAntre()}
  if(b.dataset.hapush){const h=AH.get();h.splice(+b.dataset.hapush,1);AH.set(h);drawAntre()}
  if(b.dataset.salinh){const x=AH.get()[+b.dataset.salinh];navigator.clipboard.writeText(x.brief).then(()=>{b.textContent='Tersalin';setTimeout(()=>b.textContent='Salin',2000)},()=>{b.textContent='Gagal salin'})}});
-window.mulaiJudul=function(k,topik,judul){
+window.mulaiJudul=function(k,topik,judul){mintaNotif();
  if(sibuk()){const q=AQ.get();q.push({k,t:topik,j:judul||topik.split('\n')[0]});AQ.set(q);$('jgInfo').textContent='Masuk antrean nomor '+q.length+': '+K[k].n+'. Dibuat setelah video yang sekarang selesai.';drawAntre();return}
  if($('kn').value!==k){$('kn').value=k;$('kn').dispatchEvent(new Event('change'))}
  $('tp').value=topik;$('tp').dispatchEvent(new Event('input'));
  document.querySelectorAll('a.kpill').forEach(a=>a.classList.toggle('on',a.dataset.k===k));
  window.jalanOtomatis(judul||topik.split('\n')[0])};
 window.svrSelesai=function(){if(!window.svrLock)return;const L=window.svrLock;window.svrLock=null;
- const h=AH.get();h.push({k:L.kanal,j:L.judul||'',brief:$('prodTxt').textContent});AH.set(h);
- const q=AQ.get();if(q.length){const n=q.shift();AQ.set(q);drawAntre();setTimeout(()=>window.mulaiJudul(n.k,n.t,n.j),1500)}else{$('jgInfo').textContent='Semua video di antrean sudah selesai. Salin hasilnya di bawah.';drawAntre()}};
+ const h=AH.get();h.push({k:L.kanal,j:L.judul||'',brief:$('prodTxt').textContent});AH.set(h);window.kabari('Video '+K[L.kanal].n+' siap dibuat','"'+(L.judul||'')+'" sudah selesai sampai metadata. Salin lalu kirim ke Claude.');
+ const q=AQ.get();if(q.length){const n=q.shift();AQ.set(q);drawAntre();setTimeout(()=>window.mulaiJudul(n.k,n.t,n.j),1500)}else{$('jgInfo').textContent='Semua video di antrean sudah selesai. Salin hasilnya di bawah.';drawAntre();if(h.length>1)window.kabari('Antrean selesai','Semua video di antrean sudah selesai sampai metadata.')}};
 window.jalanOtomatis=function(judul){if(sibuk()){return false}window.svrAutoGagal=false;window.svrAuto=true;window.svrLock={brief:$('out').textContent,kanal:$('kn').value,judul:judul||''};setTimeout(drawAntre,0);$('ai').scrollIntoView({behavior:'smooth'});STEPS.forEach(s=>setState(s.id,'belum'));run(0)};
-$('jgCari').addEventListener('click',()=>jgCari(false));
-$('jgLagi').addEventListener('click',()=>jgCari(true));
+$('jgCari').addEventListener('click',()=>{mintaNotif();jgCari(false)});
+$('jgLagi').addEventListener('click',()=>{mintaNotif();jgCari(true)});
 $('jgList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!jgData)return;const k=jgData.k,j=jgData.judul[+b.dataset.i];
  const jalan=!sibuk();window.mulaiJudul(k,j+(jgData.topik?'\n\nSudut cerita: '+jgData.topik:''),j);
  if(jalan)$('jgInfo').textContent='Dipilih: '+j+'. Riset, naskah, cek hook, dan metadata jalan otomatis.';b.style.outline='2px solid var(--acc,#f0785a)'});
