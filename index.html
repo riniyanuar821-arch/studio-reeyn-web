@@ -79,7 +79,8 @@ body>footer.band{background:transparent;border:0;color:var(--mut);font-size:14px
 <body class="simpel">
 <nav><div class="wrap"><b>Studio Video Reeyn</b><div class="links"><a href="#yt" class="kpill" data-k="bedah">Engginer</a><a href="#yt" class="kpill" data-k="misteri">Mister Stickman</a><a href="#yt" class="kpill" data-k="fakta">Fakta Unik</a><a href="#yt" class="kpill" data-k="sejarah">Sejarawan</a><a href="#gaya" class="lengkap">Gaya</a><a href="#kanal" class="lengkap">Kanal</a><a href="#brief" class="lengkap">Buat brief</a><a href="#ref" class="lengkap">Referensi</a><a href="#ai" class="lengkap">Otomasi AI</a><a href="#yt" class="lengkap">YouTube</a><a href="#aturan" class="lengkap">Aturan</a><a id="setBtn" role="button">Pengaturan</a><a id="modeBtn" role="button">Mode lengkap</a></div></div></nav>
 
-<section class="band" id="judulHari"><div class="wrap"><h2 style="margin:0">Judul hari ini</h2><p class="note" id="jhInfo">Memuat judul dari Claude...</p><div class="bento4" id="jhBox"></div><p class="note">Pencet satu judul, nanti kanal dan kotak ide terisi otomatis. Judul ini dikirim Claude tiap pagi, tanpa kunci API.</p></div></section>
+<section class="band" id="judulGem"><div class="wrap"><h2 style="margin:0">Judul hari ini</h2><p class="note" id="jgInfo">Pilih kanal di menu atas, lalu pencet tombol di bawah. Gemini riset dulu, lalu kasih 10 judul.</p><div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn p" id="jgCari" type="button">Riset 10 judul</button><button class="btn s" id="jgLagi" type="button" hidden>Minta 10 lagi</button></div><div class="jh" id="jgList" style="margin-top:10px"></div><p class="note">Pencet satu judul. Setelah itu riset, naskah, cek hook, dan metadata jalan otomatis sampai selesai.</p></div></section>
+<section class="band" id="judulHari"><div class="wrap"><h2 style="margin:0">Judul dari Claude tadi pagi</h2><p class="note" id="jhInfo">Memuat judul dari Claude...</p><div class="bento4" id="jhBox"></div><p class="note">Pencet satu judul, nanti semuanya jalan otomatis. Judul ini dari Claude tiap pagi, tanpa kunci API.</p></div></section>
 <section class="band" id="panduan"><div class="wrap"><div><h2 style="margin:0">Cara bikin video</h2><div class="bento4"><div><b class="n">1</b>Pencet nama kanal di menu atas.</div><div><b class="n">2</b>Tulis ide atau judul di kotak bawah.</div><div><b class="n">3</b>Pencet <b>Mulai</b>, lalu setujui tiap langkah.</div><div><b class="n">4</b>Pilih file MP4, lalu pencet <b>Periksa sebelum unggah</b>.</div></div><p class="note">Mau kirim referensi? Pencet <b>Pengaturan</b> di atas, pilih kanalnya, lalu simpan. Menu lain (gaya, aturan) ada di <b>Mode lengkap</b>.</p></div></div></section>
 <section class="band lengkap"><div class="wrap hero">
  <div>
@@ -409,8 +410,8 @@ async function run(i,catatan){
  ctx.brief=$('out').textContent;ctx.kanal=$('kn').value;
  let p=s.p(ctx);if(catatan)p+=`\n\nHASIL SEBELUMNYA:\n${box.value}\n\nREVISI DARI RYN (wajib diikuti):\n${catatan}`;
  box.value='Menunggu jawaban '+a.n+'...';setState(s.id,'jalan');
- try{box.value=await a.call(key(aiId),model(aiId),p)||'Jawaban kosong.';setState(s.id,'tunggu')}
- catch(e){box.value='Gagal: '+(e.message||e)+(e.lengkap||/Kunci API Gemini/.test(e.message||'')?'':'\nCek kunci API, nama model, dan sambungan internet.');setState(s.id,'gagal')}
+ try{box.value=await a.call(key(aiId),model(aiId),p)||'Jawaban kosong.';setState(s.id,'tunggu');if(window.svrAuto){if(i+1>=STEPS.length)window.svrAuto=false;approve(i)}}
+catch(e){window.svrAuto=false;box.value='Gagal: '+(e.message||e)+(e.lengkap||/Kunci API Gemini/.test(e.message||'')?'':'\nCek kunci API, nama model, dan sambungan internet.');setState(s.id,'gagal')}
 }
 function setState(id,st){const b=$('s_'+id);b.textContent={jalan:'Sedang dikerjakan',tunggu:'Menunggu persetujuanmu',ok:'Disetujui',gagal:'Gagal',belum:'Belum jalan'}[st];b.style.color=st==='ok'?'var(--sun)':st==='gagal'?'var(--acc)':'var(--mut)'}
 function approve(i){
@@ -429,6 +430,36 @@ if(MODE==='file'){
  AI.forEach(a=>{const k=ls.get('svr-key-'+a.id);if(k){$('k_'+a.id).value=k;$('ing').checked=true}$('m_'+a.id).value=ls.get('svr-model-'+a.id)||'';
   $('k_'+a.id).addEventListener('change',saveKeys);$('m_'+a.id).addEventListener('change',()=>ls.set('svr-model-'+a.id,$('m_'+a.id).value.trim()))});
  function saveKeys(){AI.forEach(a=>{if($('ing').checked&&key(a.id))ls.set('svr-key-'+a.id,key(a.id));else ls.del('svr-key-'+a.id)})}
+// Judul hari ini lewat Gemini
+const JG={bedah:'Shorts bedah teknik, konstruksi dan engineering sekitar 2 menit (cara kerja jembatan, gedung, bendungan, mesin, kegagalan teknik). Judul harus menarik, format "kenapa" disukai, versi datar ditolak. Bahasa Indonesia.',
+ fakta:'Shorts fakta unik sekitar 2 menit dari apa saja di bumi (sejarah kuno, Romawi, abad pertengahan, kejadian tahun ini, hewan, tumbuhan). Wajib ada plot twist. Bahasa Indonesia.',
+ misteri:'Video panjang 13-14 menit yang mengungkap misteri dunia (kapal hantu, orang hilang, fenomena aneh, legenda, kasus tak terpecahkan). Judul WAJIB bahasa Inggris dan terasa benar-benar misterius.',
+ sejarah:'Video panjang 13-14 menit tentang sejarah kehidupan dan kejadian di bumi dari tahun 1 sampai sekarang. Bahasa Indonesia.'};
+function jgEsc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+let jgData=null;
+async function jgCari(lagi){
+ const k=$('kn').value,info=$('jgInfo'),list=$('jgList');
+ if(!key('gemini')){info.textContent='Isi dulu kunci Gemini sekali saja di Otomasi AI > Kunci API.';$('kunci').open=true;$('ai').scrollIntoView({behavior:'smooth'});return}
+ const hist=JSON.parse(ls.get('svr-jg-'+k)||'[]');
+ const today=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+ const p=`Kamu periset ide video YouTube untuk kanal ${K[k].n}. Kanal: ${JG[k]}\nHari ini ${today}. Riset dulu: cari satu topik segar yang dekat dengan tanggal hari ini (peringatan, berita terbaru, atau yang sedang ramai), faktanya akurat dan bisa dicek.${lagi&&jgData?`\nTopik sebelumnya: ${jgData.topik}. Ryn minta 10 judul baru yang berbeda; boleh topik lain kalau lebih menarik.`:''}\nJangan ulangi judul ini: ${hist.slice(-60).join(' | ')||'-'}\nBalas HANYA JSON valid tanpa teks lain: {"topik":"satu kalimat sudut cerita dalam bahasa Indonesia (untuk fakta unik sebut plot twist-nya)","sumber":"nama sumber","judul":["10 judul menarik dan pendek, tanpa nomor"]}`;
+ $('jgCari').disabled=true;$('jgLagi').disabled=true;info.textContent='Gemini sedang riset judul untuk '+K[k].n+'...';list.innerHTML='';
+ try{const a=AI.find(x=>x.id==='gemini');const t=await a.call(key('gemini'),model('gemini'),p);
+  const j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));if(!j.judul||!j.judul.length)throw new Error('Gemini tidak memberi judul.');
+  jgData={k,topik:j.topik||'',judul:j.judul.slice(0,10)};ls.set('svr-jg-'+k,JSON.stringify(hist.concat(jgData.judul).slice(-120)));
+  info.textContent=K[k].n+': '+jgData.topik+(j.sumber?' (sumber: '+j.sumber+')':'');
+  list.innerHTML=jgData.judul.map((x,i)=>`<button type="button" data-i="${i}">${i+1}. ${jgEsc(x)}</button>`).join('');$('jgLagi').hidden=false}
+ catch(e){info.textContent='Gagal: '+(e.message||e)}
+ $('jgCari').disabled=false;$('jgLagi').disabled=false;
+}
+window.jalanOtomatis=function(){window.svrAuto=true;$('ai').scrollIntoView({behavior:'smooth'});STEPS.forEach(s=>setState(s.id,'belum'));run(0)};
+$('jgCari').addEventListener('click',()=>jgCari(false));
+$('jgLagi').addEventListener('click',()=>jgCari(true));
+$('jgList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!jgData)return;const k=jgData.k;
+ if($('kn').value!==k){$('kn').value=k;$('kn').dispatchEvent(new Event('change'))}
+ $('tp').value=jgData.judul[+b.dataset.i]+(jgData.topik?'\n\nSudut cerita: '+jgData.topik:'');$('tp').dispatchEvent(new Event('input'));
+ $('jgInfo').textContent='Dipilih: '+jgData.judul[+b.dataset.i]+'. Riset, naskah, cek hook, dan metadata jalan otomatis.';window.jalanOtomatis()});
+
  if(!ls.get('svr-ing-off'))$('ing').checked=true;
  $('ing').addEventListener('change',()=>{if($('ing').checked)ls.del('svr-ing-off');else ls.set('svr-ing-off','1');saveKeys()});
  $('hapus').addEventListener('click',()=>{AI.forEach(a=>{ls.del('svr-key-'+a.id);$('k_'+a.id).value=''});$('ing').checked=false});
@@ -516,6 +547,6 @@ function upload(){
 }
 </script>
 <script>(function(){const ls2=localStorage,b=document.body,m=document.getElementById('modeBtn');function set(on){b.classList.toggle('simpel',!on);m.textContent=on?'Mode simpel':'Mode lengkap';try{on?ls2.setItem('svr-lengkap','1'):ls2.removeItem('svr-lengkap')}catch(e){}}set(!!ls2.getItem('svr-lengkap'));m.addEventListener('click',()=>set(b.classList.contains('simpel')));const sb=document.getElementById('setBtn');sb.addEventListener('click',()=>{const on=!b.classList.contains('atur')||!b.classList.contains('simpel');b.classList.add('atur');if(on)document.getElementById('ref').scrollIntoView({behavior:'smooth'});})})();</script>
-<script>(function(){const N={bedah:'Engginer',fakta:'Fakta Unik',misteri:'Mister Stickman',sejarah:'Sejarawan'};const box=document.getElementById('jhBox'),info=document.getElementById('jhInfo');const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));fetch('judul.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{info.textContent='Dari Claude, tanggal '+(d.tanggal||'-')+'.';box.innerHTML='';Object.keys(N).forEach(k=>{const c=d.kanal&&d.kanal[k];if(!c||!c.judul||!c.judul.length)return;const t=document.createElement('div');t.className='jh';t.innerHTML='<h3>'+N[k]+'</h3>'+(c.topik?'<p>'+esc(c.topik)+'</p>':'')+c.judul.map((j,i)=>'<button type="button" data-k="'+k+'" data-i="'+i+'">'+(i+1)+'. '+esc(j)+'</button>').join('');box.appendChild(t);t.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const kn=document.getElementById('kn'),tp=document.getElementById('tp');if(kn&&kn.querySelector('option[value="'+k+'"]')){kn.value=k;kn.dispatchEvent(new Event('change'))}if(tp){tp.value=c.judul[+b.dataset.i]+(c.topik?'\n\nSudut cerita: '+c.topik:'');tp.dispatchEvent(new Event('input'))}document.querySelectorAll('a.kpill').forEach(a=>a.classList.toggle('on',a.dataset.k===k));document.getElementById('brief').scrollIntoView({behavior:'smooth'})}))});if(!box.children.length)info.textContent='Belum ada judul hari ini.'}).catch(()=>{info.textContent='Judul belum bisa dimuat. Coba refresh sebentar lagi.'})})();</script>
+<script>(function(){const N={bedah:'Engginer',fakta:'Fakta Unik',misteri:'Mister Stickman',sejarah:'Sejarawan'};const box=document.getElementById('jhBox'),info=document.getElementById('jhInfo');const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));fetch('judul.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{info.textContent='Dari Claude, tanggal '+(d.tanggal||'-')+'.';box.innerHTML='';Object.keys(N).forEach(k=>{const c=d.kanal&&d.kanal[k];if(!c||!c.judul||!c.judul.length)return;const t=document.createElement('div');t.className='jh';t.innerHTML='<h3>'+N[k]+'</h3>'+(c.topik?'<p>'+esc(c.topik)+'</p>':'')+c.judul.map((j,i)=>'<button type="button" data-k="'+k+'" data-i="'+i+'">'+(i+1)+'. '+esc(j)+'</button>').join('');box.appendChild(t);t.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const kn=document.getElementById('kn'),tp=document.getElementById('tp');if(kn&&kn.querySelector('option[value="'+k+'"]')){kn.value=k;kn.dispatchEvent(new Event('change'))}if(tp){tp.value=c.judul[+b.dataset.i]+(c.topik?'\n\nSudut cerita: '+c.topik:'');tp.dispatchEvent(new Event('input'))}document.querySelectorAll('a.kpill').forEach(a=>a.classList.toggle('on',a.dataset.k===k));if(window.jalanOtomatis)window.jalanOtomatis();else document.getElementById('brief').scrollIntoView({behavior:'smooth'})}))});if(!box.children.length)info.textContent='Belum ada judul hari ini.'}).catch(()=>{info.textContent='Judul belum bisa dimuat. Coba refresh sebentar lagi.'})})();</script>
 </body>
 </html>
